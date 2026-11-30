@@ -1,0 +1,272 @@
+{
+ "description": "Orthographic view along the cylinder axis = N-gon inscribed in a circle of diameter H px (vertex at angle 0) vs true circle, canvas H+6 px, 8x8 supersampling per pixel (coverage = fraction of sub-samples inside). max_gap_raster_px = largest radial distance between circle and polygon boundary measured from the polygon's sub-sample raster along rays through one symmetry sector (bilinear 0.5 crossing, 1/64 px steps; resolution limit ~1/16 px); sagitta_formula_px = (H/2)(1-cos(pi/N)). pixels_cov_diff_gt50pct = pixels whose coverage differs by more than 0.5. smallest_N_no_pixel_gt50pct scans N=3..64; N_min = floor(pi/acos(1-2*tol/H))+1.",
+ "units": "px; counts",
+ "rows": [
+  {
+   "H_px": 20,
+   "N": 6,
+   "sagitta_formula_px": 1.33975,
+   "max_gap_raster_px": 1.35137,
+   "gap_diff_vs_formula_px": 0.01162,
+   "pixels_cov_diff_gt50pct": 48,
+   "pixels_cov_diff_gt25pct": 92,
+   "max_cov_diff": 1.0
+  },
+  {
+   "H_px": 20,
+   "N": 8,
+   "sagitta_formula_px": 0.7612,
+   "max_gap_raster_px": 0.80366,
+   "gap_diff_vs_formula_px": 0.04245,
+   "pixels_cov_diff_gt50pct": 16,
+   "pixels_cov_diff_gt25pct": 64,
+   "max_cov_diff": 0.76562
+  },
+  {
+   "H_px": 20,
+   "N": 12,
+   "sagitta_formula_px": 0.34074,
+   "max_gap_raster_px": 0.35336,
+   "gap_diff_vs_formula_px": 0.01262,
+   "pixels_cov_diff_gt50pct": 0,
+   "pixels_cov_diff_gt25pct": 32,
+   "max_cov_diff": 0.35938
+  },
+  {
+   "H_px": 20,
+   "N": 16,
+   "sagitta_formula_px": 0.19215,
+   "max_gap_raster_px": 0.21242,
+   "gap_diff_vs_formula_px": 0.02027,
+   "pixels_cov_diff_gt50pct": 0,
+   "pixels_cov_diff_gt25pct": 0,
+   "max_cov_diff": 0.17188
+  },
+  {
+   "H_px": 20,
+   "N": 24,
+   "sagitta_formula_px": 0.08555,
+   "max_gap_raster_px": 0.12423,
+   "gap_diff_vs_formula_px": 0.03868,
+   "pixels_cov_diff_gt50pct": 0,
+   "pixels_cov_diff_gt25pct": 0,
+   "max_cov_diff": 0.09375
+  },
+  {
+   "H_px": 20,
+   "N": 32,
+   "sagitta_formula_px": 0.04815,
+   "max_gap_raster_px": 0.09631,
+   "gap_diff_vs_formula_px": 0.04815,
+   "pixels_cov_diff_gt50pct": 0,
+   "pixels_cov_diff_gt25pct": 0,
+   "max_cov_diff": 0.0625
+  },
+  {
+   "H_px": 50,
+   "N": 6,
+   "sagitta_formula_px": 3.34936,
+   "max_gap_raster_px": 3.3706,
+   "gap_diff_vs_formula_px": 0.02124,
+   "pixels_cov_diff_gt50pct": 332,
+   "pixels_cov_diff_gt25pct": 420,
+   "max_cov_diff": 1.0
+  },
+  {
+   "H_px": 50,
+   "N": 8,
+   "sagitta_formula_px": 1.90301,
+   "max_gap_raster_px": 1.89977,
+   "gap_diff_vs_formula_px": -0.00324,
+   "pixels_cov_diff_gt50pct": 208,
+   "pixels_cov_diff_gt25pct": 256,
+   "max_cov_diff": 1.0
+  },
+  {
+   "H_px": 50,
+   "N": 12,
+   "sagitta_formula_px": 0.85185,
+   "max_gap_raster_px": 0.87558,
+   "gap_diff_vs_formula_px": 0.02373,
+   "pixels_cov_diff_gt50pct": 76,
+   "pixels_cov_diff_gt25pct": 156,
+   "max_cov_diff": 0.82812
+  },
+  {
+   "H_px": 50,
+   "N": 16,
+   "sagitta_formula_px": 0.48037,
+   "max_gap_raster_px": 0.49199,
+   "gap_diff_vs_formula_px": 0.01162,
+   "pixels_cov_diff_gt50pct": 0,
+   "pixels_cov_diff_gt25pct": 96,
+   "max_cov_diff": 0.48438
+  },
+  {
+   "H_px": 50,
+   "N": 24,
+   "sagitta_formula_px": 0.21388,
+   "max_gap_raster_px": 0.24026,
+   "gap_diff_vs_formula_px": 0.02638,
+   "pixels_cov_diff_gt50pct": 0,
+   "pixels_cov_diff_gt25pct": 8,
+   "max_cov_diff": 0.28125
+  },
+  {
+   "H_px": 50,
+   "N": 32,
+   "sagitta_formula_px": 0.12038,
+   "max_gap_raster_px": 0.16264,
+   "gap_diff_vs_formula_px": 0.04226,
+   "pixels_cov_diff_gt50pct": 0,
+   "pixels_cov_diff_gt25pct": 0,
+   "max_cov_diff": 0.15625
+  },
+  {
+   "H_px": 100,
+   "N": 6,
+   "sagitta_formula_px": 6.69873,
+   "max_gap_raster_px": 6.72558,
+   "gap_diff_vs_formula_px": 0.02685,
+   "pixels_cov_diff_gt50pct": 1384,
+   "pixels_cov_diff_gt25pct": 1488,
+   "max_cov_diff": 1.0
+  },
+  {
+   "H_px": 100,
+   "N": 8,
+   "sagitta_formula_px": 3.80602,
+   "max_gap_raster_px": 3.8308,
+   "gap_diff_vs_formula_px": 0.02477,
+   "pixels_cov_diff_gt50pct": 784,
+   "pixels_cov_diff_gt25pct": 896,
+   "max_cov_diff": 1.0
+  },
+  {
+   "H_px": 100,
+   "N": 12,
+   "sagitta_formula_px": 1.70371,
+   "max_gap_raster_px": 1.71992,
+   "gap_diff_vs_formula_px": 0.01621,
+   "pixels_cov_diff_gt50pct": 332,
+   "pixels_cov_diff_gt25pct": 436,
+   "max_cov_diff": 1.0
+  },
+  {
+   "H_px": 100,
+   "N": 16,
+   "sagitta_formula_px": 0.96074,
+   "max_gap_raster_px": 0.98397,
+   "gap_diff_vs_formula_px": 0.02324,
+   "pixels_cov_diff_gt50pct": 176,
+   "pixels_cov_diff_gt25pct": 328,
+   "max_cov_diff": 0.90625
+  },
+  {
+   "H_px": 100,
+   "N": 24,
+   "sagitta_formula_px": 0.42776,
+   "max_gap_raster_px": 0.44926,
+   "gap_diff_vs_formula_px": 0.02151,
+   "pixels_cov_diff_gt50pct": 0,
+   "pixels_cov_diff_gt25pct": 160,
+   "max_cov_diff": 0.48438
+  },
+  {
+   "H_px": 100,
+   "N": 32,
+   "sagitta_formula_px": 0.24076,
+   "max_gap_raster_px": 0.2784,
+   "gap_diff_vs_formula_px": 0.03764,
+   "pixels_cov_diff_gt50pct": 0,
+   "pixels_cov_diff_gt25pct": 24,
+   "max_cov_diff": 0.28125
+  },
+  {
+   "H_px": 200,
+   "N": 6,
+   "sagitta_formula_px": 13.39746,
+   "max_gap_raster_px": 13.38867,
+   "gap_diff_vs_formula_px": -0.00879,
+   "pixels_cov_diff_gt50pct": 5352,
+   "pixels_cov_diff_gt25pct": 5768,
+   "max_cov_diff": 1.0
+  },
+  {
+   "H_px": 200,
+   "N": 8,
+   "sagitta_formula_px": 7.61205,
+   "max_gap_raster_px": 7.63034,
+   "gap_diff_vs_formula_px": 0.0183,
+   "pixels_cov_diff_gt50pct": 3128,
+   "pixels_cov_diff_gt25pct": 3400,
+   "max_cov_diff": 1.0
+  },
+  {
+   "H_px": 200,
+   "N": 12,
+   "sagitta_formula_px": 3.40742,
+   "max_gap_raster_px": 3.39296,
+   "gap_diff_vs_formula_px": -0.01446,
+   "pixels_cov_diff_gt50pct": 1420,
+   "pixels_cov_diff_gt25pct": 1644,
+   "max_cov_diff": 1.0
+  },
+  {
+   "H_px": 200,
+   "N": 16,
+   "sagitta_formula_px": 1.92147,
+   "max_gap_raster_px": 1.93669,
+   "gap_diff_vs_formula_px": 0.01522,
+   "pixels_cov_diff_gt50pct": 744,
+   "pixels_cov_diff_gt25pct": 1064,
+   "max_cov_diff": 1.0
+  },
+  {
+   "H_px": 200,
+   "N": 24,
+   "sagitta_formula_px": 0.85551,
+   "max_gap_raster_px": 0.89853,
+   "gap_diff_vs_formula_px": 0.04301,
+   "pixels_cov_diff_gt50pct": 304,
+   "pixels_cov_diff_gt25pct": 584,
+   "max_cov_diff": 0.84375
+  },
+  {
+   "H_px": 200,
+   "N": 32,
+   "sagitta_formula_px": 0.48153,
+   "max_gap_raster_px": 0.50993,
+   "gap_diff_vs_formula_px": 0.0284,
+   "pixels_cov_diff_gt50pct": 8,
+   "pixels_cov_diff_gt25pct": 352,
+   "max_cov_diff": 0.53125
+  }
+ ],
+ "smallest_N": [
+  {
+   "H_px": 20,
+   "smallest_N_no_pixel_gt50pct": 10,
+   "N_min_tol0.5": 10,
+   "N_min_tol1.0": 7
+  },
+  {
+   "H_px": 50,
+   "smallest_N_no_pixel_gt50pct": 16,
+   "N_min_tol0.5": 16,
+   "N_min_tol1.0": 12
+  },
+  {
+   "H_px": 100,
+   "smallest_N_no_pixel_gt50pct": 24,
+   "N_min_tol0.5": 23,
+   "N_min_tol1.0": 16
+  },
+  {
+   "H_px": 200,
+   "smallest_N_no_pixel_gt50pct": 36,
+   "N_min_tol0.5": 32,
+   "N_min_tol1.0": 23
+  }
+ ]
+}

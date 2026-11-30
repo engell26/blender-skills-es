@@ -1,0 +1,207 @@
+{
+ "description": "Square-cell colour atlases (random saturated colours: one channel 1, one 0, one random; seed 3003), 2x2 box mip chain down to 1x1, bilinear sample at each cell centre with texel coord u*size-0.5 (clamp-to-edge). Error = RGB Euclidean distance to the true cell colour, max over all cells; clean = < 0.02. max_clean_mip_contiguous = highest k with mips 0..k all clean. nearest = nearest-texel lookup on mip 0.",
+ "units": "RGB distance (0..sqrt2); mip level index",
+ "rows": [
+  {
+   "atlas_px": 64,
+   "cell_px": 1,
+   "log2_cell": 0,
+   "max_clean_mip_contiguous": 0,
+   "max_clean_mip_any": 0,
+   "linear_max_err_per_mip": [
+    0.0,
+    1.1842,
+    1.0574,
+    0.9776,
+    0.9276,
+    0.8845,
+    0.8693
+   ],
+   "nearest_mip0_max_err": 0.0,
+   "nearest_mip0_clean": true,
+   "rule_ok": true
+  },
+  {
+   "atlas_px": 64,
+   "cell_px": 2,
+   "log2_cell": 1,
+   "max_clean_mip_contiguous": 1,
+   "max_clean_mip_any": 1,
+   "linear_max_err_per_mip": [
+    0.0,
+    0.0,
+    1.0746,
+    1.0796,
+    0.9794,
+    0.9131,
+    0.8806
+   ],
+   "nearest_mip0_max_err": 0.0,
+   "nearest_mip0_clean": true,
+   "rule_ok": true
+  },
+  {
+   "atlas_px": 64,
+   "cell_px": 4,
+   "log2_cell": 2,
+   "max_clean_mip_contiguous": 2,
+   "max_clean_mip_any": 2,
+   "linear_max_err_per_mip": [
+    0.0,
+    0.0,
+    0.0,
+    1.1659,
+    0.9791,
+    0.9403,
+    0.888
+   ],
+   "nearest_mip0_max_err": 0.0,
+   "nearest_mip0_clean": true,
+   "rule_ok": true
+  },
+  {
+   "atlas_px": 64,
+   "cell_px": 8,
+   "log2_cell": 3,
+   "max_clean_mip_contiguous": 3,
+   "max_clean_mip_any": 3,
+   "linear_max_err_per_mip": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0759,
+    0.9071,
+    0.8695
+   ],
+   "nearest_mip0_max_err": 0.0,
+   "nearest_mip0_clean": true,
+   "rule_ok": true
+  },
+  {
+   "atlas_px": 64,
+   "cell_px": 16,
+   "log2_cell": 4,
+   "max_clean_mip_contiguous": 4,
+   "max_clean_mip_any": 4,
+   "linear_max_err_per_mip": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9169,
+    0.9584
+   ],
+   "nearest_mip0_max_err": 0.0,
+   "nearest_mip0_clean": true,
+   "rule_ok": true
+  },
+  {
+   "atlas_px": 256,
+   "cell_px": 1,
+   "log2_cell": 0,
+   "max_clean_mip_contiguous": 0,
+   "max_clean_mip_any": 0,
+   "linear_max_err_per_mip": [
+    0.0,
+    1.1757,
+    1.1422,
+    1.0418,
+    0.9458,
+    0.922,
+    0.88,
+    0.8738,
+    0.871
+   ],
+   "nearest_mip0_max_err": 0.0,
+   "nearest_mip0_clean": true,
+   "rule_ok": true
+  },
+  {
+   "atlas_px": 256,
+   "cell_px": 2,
+   "log2_cell": 1,
+   "max_clean_mip_contiguous": 1,
+   "max_clean_mip_any": 1,
+   "linear_max_err_per_mip": [
+    0.0,
+    0.0,
+    1.178,
+    1.1122,
+    1.0085,
+    0.9308,
+    0.899,
+    0.8747,
+    0.8727
+   ],
+   "nearest_mip0_max_err": 0.0,
+   "nearest_mip0_clean": true,
+   "rule_ok": true
+  },
+  {
+   "atlas_px": 256,
+   "cell_px": 4,
+   "log2_cell": 2,
+   "max_clean_mip_contiguous": 2,
+   "max_clean_mip_any": 2,
+   "linear_max_err_per_mip": [
+    0.0,
+    0.0,
+    0.0,
+    1.1506,
+    1.1735,
+    1.0081,
+    0.9137,
+    0.8879,
+    0.8735
+   ],
+   "nearest_mip0_max_err": 0.0,
+   "nearest_mip0_clean": true,
+   "rule_ok": true
+  },
+  {
+   "atlas_px": 256,
+   "cell_px": 8,
+   "log2_cell": 3,
+   "max_clean_mip_contiguous": 3,
+   "max_clean_mip_any": 3,
+   "linear_max_err_per_mip": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0727,
+    1.086,
+    0.9458,
+    0.8888,
+    0.886
+   ],
+   "nearest_mip0_max_err": 0.0,
+   "nearest_mip0_clean": true,
+   "rule_ok": true
+  },
+  {
+   "atlas_px": 256,
+   "cell_px": 16,
+   "log2_cell": 4,
+   "max_clean_mip_contiguous": 4,
+   "max_clean_mip_any": 4,
+   "linear_max_err_per_mip": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9944,
+    1.0109,
+    0.9082,
+    0.8811
+   ],
+   "nearest_mip0_max_err": 0.0,
+   "nearest_mip0_clean": true,
+   "rule_ok": true
+  }
+ ],
+ "rule": "A cell of c px is clean up to mip log2(c) (cell >= 2^k px keeps mip k clean); cells of 1 px bleed from mip 1; nearest on mip 0 never bleeds when sampling cell centres."
+}

@@ -1,0 +1,45 @@
+# Investigación: topología (ronda 1)
+- michael-vl.github.io/learning-wiki/blender/topology/
+  - Quads >98 % para subdivisión o rigging. Ngons solo en planos de blockout.
+  - Polo = vértice con ≠4 aristas. Un 3-pole desvía bucles. Evitar 6+.
+  - Polos en zonas planas, nunca en una línea de deformación.
+  - Redirección "4 bucles → 2".
+  - Codo y rodilla con ≥3 bucles cruzando la flexión.
+- sidney-eliot.github.io/3d-artists-handbook/theory/topology-and-retopology
+  - N-pole = 3 aristas, E-pole = 5+. Ambos con moderación. 6+ solo en zonas planas sin deformación.
+  - Los tris no siempre son malos.
+  - Quad ideal = lados iguales. Bucles con espaciado parejo.
+  - Bucles extra en zonas que deforman. Terminar los bucles al salir del área.
+- OpenSubdiv mod_notes.rst (sources.debian.org/src/opensubdiv/3.6.0-3/documentation/mod_notes.rst)
+  - Un vértice de valencia 5 lleva 3 bucles a 5.
+  - Los non-quads se usan con moderación para reunir 3+ bucles divergentes. Ejemplo: pentágono en codo u hombro-torso.
+  - Evitar valencia >4.
+- Polycount (polycount.com/discussion/comment/2807682): espaciado consistente para evitar artefactos de shading.
+- Sin fuente: aspect ratio 1:4, ángulos 45/135, bucles de cara, distancia entre polos.
+
+# Ronda 2 (15 búsquedas, 12 lecturas)
+- **Corrección:** el "3→1" de learning-wiki es una forma de **densificar**, no de reducir. Usa un 3-pole y un 5-pole.
+- **Redirect 3-5 (4 bucles → 2):** un 3-pole y un 5-pole contiguos en la fila de transición, todo en quads. Fuente: michael-vl.github.io/learning-wiki/blender/topology/
+- **Esquina en L:** un 3-pole en la cara interior y un 5-pole en la exterior giran el flujo 90°. Misma fuente.
+- **Valencia 5:** lleva 3 bucles a 5. Fuente: OpenSubdiv mod_notes.rst, "Edge-Loop Transitions".
+- **Terminar bucles:** un n-gon de 8 lados se parte en 3 quads con dos multi-cuts. Fuente: Autodesk Maya help, GUID-9006A1BA….
+- **Polos** (wiki.blender.jp, Mindrones "Subdivision modelling/The pole"):
+  - Quitar un E-pole: cortar alrededor, dejar 3 pares de triángulos y unir cada par en un quad.
+  - Mesh rip: abre un hueco en rombo con un par N-pole + E-pole.
+  - Spin edge sobre una rejilla: crea 2 N-poles y 2 E-poles.
+- **Reducciones:** las 5-3, 4-2 o 3-1 terminan necesitando una 2-1. Fuente: [snippet] cgcookie community 18712.
+- **Articulaciones:**
+  - Codo y rodilla: ≥3 bucles cruzando la flexión, más para poses extremas. Fuente: learning-wiki.
+  - Dedos: ~3 por articulación. Fuente: [snippet].
+- **Cara:**
+  - Bucles concéntricos que siguen el orbicularis oculi y oris.
+  - Una arista nasolabial del ala de la nariz a la comisura de la boca.
+  - El flujo de las cejas sale de los bucles del ojo; el del mentón, de los de la boca.
+  - Fuente: learning-wiki. No da número de anillos.
+- **Quads:** ideal de 4 lados iguales y espaciado uniforme. Fuente: Sidney.
+- **6-pole en un cilindro:** encogió tras subdividir; partirlo en dos 5-poles lo arregló. Fuente: [snippet] polycount 179197.
+- **No-quads:** solo con moderación, para reunir 3+ bucles divergentes. Ejemplo: un pentágono en la silla del codo o del hombro-torso. Fuente: Pixar mod_notes.
+- **Tris vs. quads:** los tris van con Loop subdivision; los quads, con Catmull-Clark. Fuente: Pixar.
+- **Límite de valencia en GPU:** ~27. Fuente: Pixar.
+- **Edge loop:** continúa en cruces de 4 aristas y termina en cruces de 3 o 5. Término de Bay Raitt, 1999. Fuente: Wikipedia, "Edge loop".
+- **Sin fuente:** aspect ratio numérico, ángulos 45/135, distancia entre polos, número de anillos en la cara.

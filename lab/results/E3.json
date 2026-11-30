@@ -1,0 +1,115 @@
+{
+ "description": "Uniform edge crease c on all 12 edges of a plain cube (half-size 1): delta/r_eff measured as in E2 along the diagonal from (1,1,0).",
+ "units": "meters (cube half-size 1 m)",
+ "rows": [
+  {
+   "crease": 0.0,
+   "level": 3,
+   "delta": 0.55215,
+   "r_eff": 1.33302,
+   "face_center_x": 0.83951
+  },
+  {
+   "crease": 0.0,
+   "level": 6,
+   "delta": 0.55215,
+   "r_eff": 1.33302,
+   "face_center_x": 0.83951
+  },
+  {
+   "crease": 0.25,
+   "level": 3,
+   "delta": 0.35437,
+   "r_eff": 0.85553,
+   "face_center_x": 0.93981
+  },
+  {
+   "crease": 0.25,
+   "level": 6,
+   "delta": 0.35437,
+   "r_eff": 0.85553,
+   "face_center_x": 0.93981
+  },
+  {
+   "crease": 0.5,
+   "level": 3,
+   "delta": 0.08839,
+   "r_eff": 0.21339,
+   "face_center_x": 1.0
+  },
+  {
+   "crease": 0.5,
+   "level": 6,
+   "delta": 0.08839,
+   "r_eff": 0.21339,
+   "face_center_x": 1.0
+  },
+  {
+   "crease": 0.75,
+   "level": 3,
+   "delta": 0.05893,
+   "r_eff": 0.14226,
+   "face_center_x": 1.0
+  },
+  {
+   "crease": 0.75,
+   "level": 6,
+   "delta": 0.05893,
+   "r_eff": 0.14226,
+   "face_center_x": 1.0
+  },
+  {
+   "crease": 0.9,
+   "level": 3,
+   "delta": 0.05893,
+   "r_eff": 0.14226,
+   "face_center_x": 1.0
+  },
+  {
+   "crease": 0.9,
+   "level": 6,
+   "delta": 0.05893,
+   "r_eff": 0.14226,
+   "face_center_x": 1.0
+  },
+  {
+   "crease": 0.95,
+   "level": 3,
+   "delta": 0.05893,
+   "r_eff": 0.14226,
+   "face_center_x": 1.0
+  },
+  {
+   "crease": 0.95,
+   "level": 6,
+   "delta": 0.05893,
+   "r_eff": 0.14226,
+   "face_center_x": 1.0
+  },
+  {
+   "crease": 1.0,
+   "level": 3,
+   "delta": -0.0,
+   "r_eff": -0.0,
+   "face_center_x": 1.0
+  },
+  {
+   "crease": 1.0,
+   "level": 6,
+   "delta": -0.0,
+   "r_eff": -0.0,
+   "face_center_x": 1.0
+  }
+ ],
+ "crease_api": {
+  "edge_attribute": "crease_edge",
+  "domain": "EDGE",
+  "type": "FLOAT",
+  "created_with": "mesh.attributes.new('crease_edge','FLOAT','EDGE')",
+  "delta_c0_level3": 0.55215,
+  "delta_c1_level3": -0.0,
+  "vertex_attribute": "crease_vert (domain POINT, FLOAT)",
+  "vertex_crease_corner_ratio_without": 0.5,
+  "vertex_crease_corner_ratio_with_c1": 1.0
+ }
+}

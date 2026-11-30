@@ -1,0 +1,383 @@
+{
+ "id": "R2",
+ "desc": "Forearm tube r=1 (x 0..6, rings every 0.2 r) + hand block (square section 1.3, x 6.4..8), bones fore/hand (+ twist bones). Hand rotates about the long axis X by the angle; twist bones set to fraction x angle directly on the pose bone. Weights: hat functions between bone nodes along x. a) nodes at 5.6/6.4 (gradient w=0.4 r on the wrist); b) fore@0, tw1@3 (0.5 x angle), hand@6; c) tw1@2 (1/3), tw2@4 (2/3); d) fore@0 -> hand@6 linear. Candy wrapper: signed area of the cross-section (planes x=c every 0.1 r, 0.1..6.4, vectorised triangle-plane intersection) / rest area; section_min_pos = position of the minimum along the forearm in r from the elbow. rmax = max radial distance (rest 1.0) over the forearm verts.",
+ "params": {
+  "angles": [
+   45,
+   90,
+   135,
+   180
+  ],
+  "fore_length": 6,
+  "plane_step": 0.1
+ },
+ "results": [
+  {
+   "variant": "a",
+   "twist_bones": 0,
+   "angle": 45,
+   "section_min": 0.82609,
+   "section_min_pos": 5.9,
+   "vol_ratio": 0.98968,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.85355
+  },
+  {
+   "variant": "a",
+   "twist_bones": 0,
+   "angle": 90,
+   "section_min": 0.47947,
+   "section_min_pos": 5.9,
+   "vol_ratio": 0.96891,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.5
+  },
+  {
+   "variant": "a",
+   "twist_bones": 0,
+   "angle": 135,
+   "section_min": 0.14645,
+   "section_min_pos": 6.0,
+   "vol_ratio": 0.94984,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.14645
+  },
+  {
+   "variant": "a",
+   "twist_bones": 0,
+   "angle": 180,
+   "section_min": 0.0,
+   "section_min_pos": 6.0,
+   "vol_ratio": 0.94365,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.0
+  },
+  {
+   "variant": "b",
+   "twist_bones": 1,
+   "angle": 45,
+   "section_min": 0.95666,
+   "section_min_pos": 4.5,
+   "vol_ratio": 0.98168,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.96194
+  },
+  {
+   "variant": "b",
+   "twist_bones": 1,
+   "angle": 90,
+   "section_min": 0.84379,
+   "section_min_pos": 1.5,
+   "vol_ratio": 0.93398,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.85355
+  },
+  {
+   "variant": "b",
+   "twist_bones": 1,
+   "angle": 135,
+   "section_min": 0.67859,
+   "section_min_pos": 4.5,
+   "vol_ratio": 0.86416,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.69134
+  },
+  {
+   "variant": "b",
+   "twist_bones": 1,
+   "angle": 180,
+   "section_min": 0.48619,
+   "section_min_pos": 1.5,
+   "vol_ratio": 0.78285,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.5
+  },
+  {
+   "variant": "c",
+   "twist_bones": 2,
+   "angle": 45,
+   "section_min": 0.97777,
+   "section_min_pos": 1.1,
+   "vol_ratio": 0.99053,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.98296
+  },
+  {
+   "variant": "c",
+   "twist_bones": 2,
+   "angle": 90,
+   "section_min": 0.92333,
+   "section_min_pos": 1.1,
+   "vol_ratio": 0.96731,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.93301
+  },
+  {
+   "variant": "c",
+   "twist_bones": 2,
+   "angle": 135,
+   "section_min": 0.84037,
+   "section_min_pos": 0.9,
+   "vol_ratio": 0.93192,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.85355
+  },
+  {
+   "variant": "c",
+   "twist_bones": 2,
+   "angle": 180,
+   "section_min": 0.73456,
+   "section_min_pos": 1.1,
+   "vol_ratio": 0.88676,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.75
+  },
+  {
+   "variant": "d",
+   "twist_bones": 0,
+   "angle": 45,
+   "section_min": 0.84883,
+   "section_min_pos": 3.1,
+   "vol_ratio": 0.93604,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.85355
+  },
+  {
+   "variant": "d",
+   "twist_bones": 0,
+   "angle": 90,
+   "section_min": 0.49365,
+   "section_min_pos": 2.9,
+   "vol_ratio": 0.78576,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.5
+  },
+  {
+   "variant": "d",
+   "twist_bones": 0,
+   "angle": 135,
+   "section_min": 0.14251,
+   "section_min_pos": 2.9,
+   "vol_ratio": 0.63719,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.14645
+  },
+  {
+   "variant": "d",
+   "twist_bones": 0,
+   "angle": 180,
+   "section_min": 0.0,
+   "section_min_pos": 3.0,
+   "vol_ratio": 0.57736,
+   "rmax": 1.0,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "predicted_min": 0.0
+  }
+ ],
+ "summary": {
+  "variant_a_below_0.7_at_deg": 62.70933,
+  "scan_a": [
+   {
+    "angle": 5,
+    "section_min": 0.9937
+   },
+   {
+    "angle": 10,
+    "section_min": 0.98389
+   },
+   {
+    "angle": 15,
+    "section_min": 0.97063
+   },
+   {
+    "angle": 20,
+    "section_min": 0.95402
+   },
+   {
+    "angle": 25,
+    "section_min": 0.9342
+   },
+   {
+    "angle": 30,
+    "section_min": 0.91131
+   },
+   {
+    "angle": 35,
+    "section_min": 0.88553
+   },
+   {
+    "angle": 40,
+    "section_min": 0.85705
+   },
+   {
+    "angle": 45,
+    "section_min": 0.82609
+   },
+   {
+    "angle": 50,
+    "section_min": 0.79289
+   },
+   {
+    "angle": 55,
+    "section_min": 0.7577
+   },
+   {
+    "angle": 60,
+    "section_min": 0.72079
+   },
+   {
+    "angle": 65,
+    "section_min": 0.68243
+   },
+   {
+    "angle": 70,
+    "section_min": 0.64292
+   },
+   {
+    "angle": 75,
+    "section_min": 0.60256
+   },
+   {
+    "angle": 80,
+    "section_min": 0.56166
+   },
+   {
+    "angle": 85,
+    "section_min": 0.52052
+   },
+   {
+    "angle": 90,
+    "section_min": 0.47947
+   },
+   {
+    "angle": 95,
+    "section_min": 0.43882
+   },
+   {
+    "angle": 100,
+    "section_min": 0.39886
+   },
+   {
+    "angle": 105,
+    "section_min": 0.35992
+   },
+   {
+    "angle": 110,
+    "section_min": 0.32227
+   },
+   {
+    "angle": 115,
+    "section_min": 0.28622
+   },
+   {
+    "angle": 120,
+    "section_min": 0.25
+   },
+   {
+    "angle": 125,
+    "section_min": 0.21321
+   },
+   {
+    "angle": 130,
+    "section_min": 0.17861
+   },
+   {
+    "angle": 135,
+    "section_min": 0.14645
+   },
+   {
+    "angle": 140,
+    "section_min": 0.11698
+   },
+   {
+    "angle": 145,
+    "section_min": 0.09042
+   },
+   {
+    "angle": 150,
+    "section_min": 0.06699
+   },
+   {
+    "angle": 155,
+    "section_min": 0.04685
+   },
+   {
+    "angle": 160,
+    "section_min": 0.03015
+   },
+   {
+    "angle": 165,
+    "section_min": 0.01704
+   },
+   {
+    "angle": 170,
+    "section_min": 0.0076
+   },
+   {
+    "angle": 175,
+    "section_min": 0.0019
+   },
+   {
+    "angle": 180,
+    "section_min": 0.0
+   }
+  ],
+  "R15_note": "Roblox R15 has 15 bones and no twist bones: variant d (single forearm bone, long linear gradient) is the only option without extra bones; it cannot beat variant a at the worst weight node because LBS blends the full relative angle there (see predicted_min = cos^2(delta/2)).",
+  "section_min_by_variant": {
+   "90": {
+    "a": 0.47947,
+    "b": 0.84379,
+    "c": 0.92333,
+    "d": 0.49365
+   },
+   "135": {
+    "a": 0.14645,
+    "b": 0.67859,
+    "c": 0.84037,
+    "d": 0.14251
+   },
+   "180": {
+    "a": 0.0,
+    "b": 0.48619,
+    "c": 0.73456,
+    "d": 0.0
+   }
+  },
+  "findings": [
+   "Sin twist (a), la seccion minima del antebrazo baja de 0.7 a ~63 deg; a 90/135/180 deg vale 0.48/0.15/0.00 (analitico cos^2(theta/2) = 0.50/0.15/0.00).",
+   "Seccion minima a 90/135/180 deg: b (1 twist) 0.84/0.68/0.49, c (2 twists) 0.92/0.84/0.73, a (sin twist) 0.48/0.15/0.00; d (gradiente largo sin huesos) 0.49/0.14/0.00 y vol_ratio 0.79 a 90 deg: solo mejora a a a 45 deg (0.85 vs 0.83) porque LBS mezcla el angulo relativo completo en el nodo de peso 0.5 (R15 sin twist: d no resuelve el candy wrapper)."
+  ]
+ },
+ "elapsed_s": 1.2
+}

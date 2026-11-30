@@ -1,0 +1,363 @@
+{
+ "id": "C4",
+ "desc": "Per-face colour for the 1000-tri COLLAPSE low from a synthetic vertex colour (height gradient + noise blots + 'face' patch), then k-means palette in Lab (k-means++ init, area weighted, 20 iters, seed 11). dE76 between source colour at 20k samples and the quantised colour of the nearest low face.",
+ "params": {
+  "k": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "knee_rule": "first k where dE_mean(2k) >= 0.85*dE_mean(k)",
+  "b_sampling": "centroid + 6 barycentric points, averaged in sRGB"
+ },
+ "results": [
+  {
+   "source": "figure",
+   "face_color": "a_centroid",
+   "k": null,
+   "tris": 1000,
+   "dE76_mean": 1.83126,
+   "dE76_p95": 6.00613
+  },
+  {
+   "source": "figure",
+   "face_color": "a_centroid",
+   "k": 4,
+   "tris": 1000,
+   "dE76_mean": 11.88771,
+   "dE76_p95": 30.44943
+  },
+  {
+   "source": "figure",
+   "face_color": "a_centroid",
+   "k": 8,
+   "tris": 1000,
+   "dE76_mean": 7.36413,
+   "dE76_p95": 16.30914
+  },
+  {
+   "source": "figure",
+   "face_color": "a_centroid",
+   "k": 16,
+   "tris": 1000,
+   "dE76_mean": 4.91237,
+   "dE76_p95": 10.70365
+  },
+  {
+   "source": "figure",
+   "face_color": "a_centroid",
+   "k": 32,
+   "tris": 1000,
+   "dE76_mean": 3.42264,
+   "dE76_p95": 8.41631
+  },
+  {
+   "source": "figure",
+   "face_color": "b_mean7",
+   "k": null,
+   "tris": 1000,
+   "dE76_mean": 1.84417,
+   "dE76_p95": 6.22908
+  },
+  {
+   "source": "figure",
+   "face_color": "b_mean7",
+   "k": 4,
+   "tris": 1000,
+   "dE76_mean": 11.92014,
+   "dE76_p95": 30.41716
+  },
+  {
+   "source": "figure",
+   "face_color": "b_mean7",
+   "k": 8,
+   "tris": 1000,
+   "dE76_mean": 8.02246,
+   "dE76_p95": 17.19389
+  },
+  {
+   "source": "figure",
+   "face_color": "b_mean7",
+   "k": 16,
+   "tris": 1000,
+   "dE76_mean": 5.27625,
+   "dE76_p95": 10.92044
+  },
+  {
+   "source": "figure",
+   "face_color": "b_mean7",
+   "k": 32,
+   "tris": 1000,
+   "dE76_mean": 3.52038,
+   "dE76_p95": 8.75573
+  },
+  {
+   "source": "blob",
+   "face_color": "a_centroid",
+   "k": null,
+   "tris": 1000,
+   "dE76_mean": 4.72377,
+   "dE76_p95": 14.41235
+  },
+  {
+   "source": "blob",
+   "face_color": "a_centroid",
+   "k": 4,
+   "tris": 1000,
+   "dE76_mean": 18.04693,
+   "dE76_p95": 35.41006
+  },
+  {
+   "source": "blob",
+   "face_color": "a_centroid",
+   "k": 8,
+   "tris": 1000,
+   "dE76_mean": 13.38227,
+   "dE76_p95": 26.71123
+  },
+  {
+   "source": "blob",
+   "face_color": "a_centroid",
+   "k": 16,
+   "tris": 1000,
+   "dE76_mean": 9.4898,
+   "dE76_p95": 19.26444
+  },
+  {
+   "source": "blob",
+   "face_color": "a_centroid",
+   "k": 32,
+   "tris": 1000,
+   "dE76_mean": 7.66865,
+   "dE76_p95": 17.69563
+  },
+  {
+   "source": "blob",
+   "face_color": "b_mean7",
+   "k": null,
+   "tris": 1000,
+   "dE76_mean": 4.63744,
+   "dE76_p95": 13.20109
+  },
+  {
+   "source": "blob",
+   "face_color": "b_mean7",
+   "k": 4,
+   "tris": 1000,
+   "dE76_mean": 18.08958,
+   "dE76_p95": 35.18812
+  },
+  {
+   "source": "blob",
+   "face_color": "b_mean7",
+   "k": 8,
+   "tris": 1000,
+   "dE76_mean": 12.92901,
+   "dE76_p95": 26.27997
+  },
+  {
+   "source": "blob",
+   "face_color": "b_mean7",
+   "k": 16,
+   "tris": 1000,
+   "dE76_mean": 9.58325,
+   "dE76_p95": 19.77747
+  },
+  {
+   "source": "blob",
+   "face_color": "b_mean7",
+   "k": 32,
+   "tris": 1000,
+   "dE76_mean": 7.62613,
+   "dE76_p95": 16.80072
+  }
+ ],
+ "summary": {
+  "knee": {
+   "figure_a_centroid": ">=32 (no knee)",
+   "figure_b_mean7": ">=32 (no knee)",
+   "blob_a_centroid": ">=32 (no knee)",
+   "blob_b_mean7": ">=32 (no knee)"
+  },
+  "palette_k8_srgb": {
+   "figure_a_centroid_k8": [
+    [
+     0.566,
+     0.675,
+     0.587
+    ],
+    [
+     0.209,
+     0.371,
+     0.808
+    ],
+    [
+     0.942,
+     0.522,
+     0.229
+    ],
+    [
+     0.904,
+     0.173,
+     0.536
+    ],
+    [
+     0.66,
+     0.55,
+     0.397
+    ],
+    [
+     0.265,
+     0.511,
+     0.65
+    ],
+    [
+     0.735,
+     0.572,
+     0.299
+    ],
+    [
+     0.622,
+     0.604,
+     0.279
+    ]
+   ],
+   "figure_b_mean7_k8": [
+    [
+     0.571,
+     0.667,
+     0.573
+    ],
+    [
+     0.209,
+     0.371,
+     0.808
+    ],
+    [
+     0.956,
+     0.556,
+     0.199
+    ],
+    [
+     0.901,
+     0.157,
+     0.545
+    ],
+    [
+     0.716,
+     0.562,
+     0.343
+    ],
+    [
+     0.266,
+     0.511,
+     0.65
+    ],
+    [
+     0.635,
+     0.597,
+     0.271
+    ],
+    [
+     0.936,
+     0.33,
+     0.409
+    ]
+   ],
+   "blob_a_centroid_k8": [
+    [
+     0.387,
+     0.513,
+     0.556
+    ],
+    [
+     0.298,
+     0.416,
+     0.768
+    ],
+    [
+     0.858,
+     0.606,
+     0.254
+    ],
+    [
+     0.501,
+     0.447,
+     0.598
+    ],
+    [
+     0.888,
+     0.172,
+     0.547
+    ],
+    [
+     0.643,
+     0.531,
+     0.418
+    ],
+    [
+     0.913,
+     0.473,
+     0.242
+    ],
+    [
+     0.728,
+     0.676,
+     0.236
+    ]
+   ],
+   "blob_b_mean7_k8": [
+    [
+     0.377,
+     0.517,
+     0.541
+    ],
+    [
+     0.309,
+     0.392,
+     0.791
+    ],
+    [
+     0.793,
+     0.659,
+     0.216
+    ],
+    [
+     0.578,
+     0.48,
+     0.515
+    ],
+    [
+     0.886,
+     0.175,
+     0.546
+    ],
+    [
+     0.678,
+     0.554,
+     0.377
+    ],
+    [
+     0.363,
+     0.445,
+     0.684
+    ],
+    [
+     0.919,
+     0.498,
+     0.25
+    ]
+   ]
+  },
+  "findings": [
+   "figure_a_centroid (1000 tris): unquantised dE76 mean 1.83 (p95 6.01); k=8 7.36; k=32 3.42; knee k = >=32 (no knee).",
+   "figure_b_mean7 (1000 tris): unquantised dE76 mean 1.84 (p95 6.23); k=8 8.02; k=32 3.52; knee k = >=32 (no knee).",
+   "blob_a_centroid (1000 tris): unquantised dE76 mean 4.72 (p95 14.41); k=8 13.38; k=32 7.67; knee k = >=32 (no knee).",
+   "blob_b_mean7 (1000 tris): unquantised dE76 mean 4.64 (p95 13.20); k=8 12.93; k=32 7.63; knee k = >=32 (no knee).",
+   "figure: mean of 7 samples vs nearest-centroid colour changes dE76 mean from 1.83 to 1.84 (+1%).",
+   "blob: mean of 7 samples vs nearest-centroid colour changes dE76 mean from 4.72 to 4.64 (-2%)."
+  ]
+ },
+ "elapsed_s": 2.0
+}

@@ -1,0 +1,156 @@
+{
+ "description": "Normal bake (Cycles CPU, samples 1, selected-to-active, cage_extrusion 0.06, margin 4 px, 256 px, tangent space). High = 2 m cube, Bevel width 0.05 segments 4 applied, smooth. Low = 2 m cube: a all smooth + cross-net single island; b Smooth by Angle 30 (all 12 edges sharp) + seams on all of them (6 islands); c sharp edges but only the 7 cross-net cuts are seams (5 sharp edges inside the island). face_centre_*_dev_deg = deviation of baked normal from (0,0,1) over texels in the central 60%% of each face (s,t in [0.2,0.8] of the face UV parallelogram). seam_/fold_*_angle_deg = angle between baked normals sampled 2 texels inside each side of an edge (8 points along 15-85%% of the edge), grouped into UV-island borders (seam) and edges interior to an island (fold).",
+ "units": "degrees",
+ "rows": [
+  {
+   "variant": "a_smooth_single_island",
+   "islands_note": "cross net (1 island)",
+   "face_centre_mean_dev_deg": 21.63715,
+   "face_centre_max_dev_deg": 37.28839,
+   "per_face": [
+    {
+     "face": 0,
+     "texels": 1444,
+     "mean_dev_deg": 21.6777,
+     "max_dev_deg": 35.61402
+    },
+    {
+     "face": 1,
+     "texels": 1482,
+     "mean_dev_deg": 21.00736,
+     "max_dev_deg": 37.13639
+    },
+    {
+     "face": 2,
+     "texels": 1482,
+     "mean_dev_deg": 20.82795,
+     "max_dev_deg": 35.49318
+    },
+    {
+     "face": 3,
+     "texels": 1444,
+     "mean_dev_deg": 20.67822,
+     "max_dev_deg": 36.56056
+    },
+    {
+     "face": 4,
+     "texels": 1482,
+     "mean_dev_deg": 22.89783,
+     "max_dev_deg": 37.18842
+    },
+    {
+     "face": 5,
+     "texels": 1444,
+     "mean_dev_deg": 22.73855,
+     "max_dev_deg": 37.28839
+    }
+   ],
+   "edges_seam": 7,
+   "seam_max_angle_deg": 86.40173,
+   "seam_mean_angle_deg": 53.97119,
+   "edges_fold": 5,
+   "fold_max_angle_deg": 89.23109,
+   "fold_mean_angle_deg": 77.07761
+  },
+  {
+   "variant": "b_sharp_seams_6islands",
+   "islands_note": "6 islands",
+   "face_centre_mean_dev_deg": 2.80456,
+   "face_centre_max_dev_deg": 5.1337,
+   "per_face": [
+    {
+     "face": 0,
+     "texels": 2401,
+     "mean_dev_deg": 2.78066,
+     "max_dev_deg": 5.06218
+    },
+    {
+     "face": 1,
+     "texels": 2450,
+     "mean_dev_deg": 2.80901,
+     "max_dev_deg": 5.09943
+    },
+    {
+     "face": 2,
+     "texels": 2450,
+     "mean_dev_deg": 2.80899,
+     "max_dev_deg": 5.09651
+    },
+    {
+     "face": 3,
+     "texels": 2500,
+     "mean_dev_deg": 2.83716,
+     "max_dev_deg": 5.1337
+    },
+    {
+     "face": 4,
+     "texels": 2401,
+     "mean_dev_deg": 2.7811,
+     "max_dev_deg": 5.06109
+    },
+    {
+     "face": 5,
+     "texels": 2450,
+     "mean_dev_deg": 2.80884,
+     "max_dev_deg": 5.09689
+    }
+   ],
+   "edges_seam": 12,
+   "seam_max_angle_deg": 24.83961,
+   "seam_mean_angle_deg": 11.41269,
+   "edges_fold": 0,
+   "fold_max_angle_deg": null,
+   "fold_mean_angle_deg": null
+  },
+  {
+   "variant": "c_sharp_no_seams_cross",
+   "islands_note": "cross net (1 island)",
+   "face_centre_mean_dev_deg": 2.80816,
+   "face_centre_max_dev_deg": 5.1068,
+   "per_face": [
+    {
+     "face": 0,
+     "texels": 1444,
+     "mean_dev_deg": 2.78954,
+     "max_dev_deg": 5.05846
+    },
+    {
+     "face": 1,
+     "texels": 1482,
+     "mean_dev_deg": 2.82619,
+     "max_dev_deg": 5.10327
+    },
+    {
+     "face": 2,
+     "texels": 1482,
+     "mean_dev_deg": 2.82619,
+     "max_dev_deg": 5.10427
+    },
+    {
+     "face": 3,
+     "texels": 1444,
+     "mean_dev_deg": 2.78953,
+     "max_dev_deg": 5.0566
+    },
+    {
+     "face": 4,
+     "texels": 1482,
+     "mean_dev_deg": 2.82667,
+     "max_dev_deg": 5.1068
+    },
+    {
+     "face": 5,
+     "texels": 1444,
+     "mean_dev_deg": 2.78942,
+     "max_dev_deg": 5.05993
+    }
+   ],
+   "edges_seam": 7,
+   "seam_max_angle_deg": 17.16248,
+   "seam_mean_angle_deg": 8.38867,
+   "edges_fold": 5,
+   "fold_max_angle_deg": 13.51236,
+   "fold_mean_angle_deg": 12.23293
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "id": "R3",
+ "desc": "Dense figure from convert_lab.build_figure (metaballs, voxel remesh, ~21k verts; note: the metaball threshold leaves 8 disconnected blobs). 15 R15-named bones placed from limb bounding boxes (left = +X), ARMATURE_AUTO weights. Fixed pose (world axes through each joint): shoulders -60 deg about Y (mirrored so both arms rise outward), elbows -90 about X, hips -45 about X, knees +90 about X, spine (UpperTorso) -20 about X. Error = per-vertex distance to the 'full' pose, % of the rest bbox diagonal. Influences counted with weight > 0.001; verts_gt4_any_entry counts group entries of any weight. ops_* variants use bpy.ops vertex_group_limit_total / normalize_all / clean (group_select_mode ALL). The Armature modifier normalises per-vertex weights itself.",
+ "params": {
+  "pose": [
+   [
+    "LeftUpperArm",
+    "Y",
+    -60
+   ],
+   [
+    "RightUpperArm",
+    "Y",
+    60
+   ],
+   [
+    "LeftLowerArm",
+    "X",
+    -90
+   ],
+   [
+    "RightLowerArm",
+    "X",
+    -90
+   ],
+   [
+    "LeftUpperLeg",
+    "X",
+    -45
+   ],
+   [
+    "RightUpperLeg",
+    "X",
+    -45
+   ],
+   [
+    "LeftLowerLeg",
+    "X",
+    90
+   ],
+   [
+    "RightLowerLeg",
+    "X",
+    90
+   ],
+   [
+    "UpperTorso",
+    "X",
+    -20
+   ]
+  ],
+  "influence_eps": 0.001,
+  "bbox_diag": 1.90972
+ },
+ "results": [
+  {
+   "variant": "full",
+   "max_influences_gt0.001": 3,
+   "verts_gt4_gt0.001": 0,
+   "verts_gt4_any_entry": 0,
+   "err_max_pct_diag": 0.0,
+   "err_p99_pct_diag": 0.0,
+   "err_mean_pct_diag": 0.0,
+   "vol_ratio": 0.9891
+  },
+  {
+   "variant": "top4_renorm",
+   "max_influences_gt0.001": 3,
+   "verts_gt4_gt0.001": 0,
+   "verts_gt4_any_entry": 0,
+   "err_max_pct_diag": 1e-05,
+   "err_p99_pct_diag": 0.0,
+   "err_mean_pct_diag": 0.0,
+   "vol_ratio": 0.9891
+  },
+  {
+   "variant": "top2_renorm",
+   "max_influences_gt0.001": 2,
+   "verts_gt4_gt0.001": 0,
+   "verts_gt4_any_entry": 0,
+   "err_max_pct_diag": 0.45277,
+   "err_p99_pct_diag": 0.22168,
+   "err_mean_pct_diag": 0.00582,
+   "vol_ratio": 0.99016
+  },
+  {
+   "variant": "ops_limit_total4+normalize_all",
+   "max_influences_gt0.001": 3,
+   "verts_gt4_gt0.001": 0,
+   "verts_gt4_any_entry": 0,
+   "err_max_pct_diag": 1e-05,
+   "err_p99_pct_diag": 0.0,
+   "err_mean_pct_diag": 0.0,
+   "vol_ratio": 0.9891
+  },
+  {
+   "variant": "ops_clean0.01+limit_total4",
+   "max_influences_gt0.001": 3,
+   "verts_gt4_gt0.001": 0,
+   "verts_gt4_any_entry": 0,
+   "err_max_pct_diag": 0.03963,
+   "err_p99_pct_diag": 0.01047,
+   "err_mean_pct_diag": 0.00023,
+   "vol_ratio": 0.98914
+  }
+ ],
+ "summary": {
+  "influence_histogram": {
+   "verts": 21276,
+   "unweighted_verts": 0,
+   "gt4": 0,
+   "gt2": 1044,
+   "gt1": 10026,
+   "max_influences": 3,
+   "mean_influences": 1.5203,
+   "bone_heat_s": 1.57247,
+   "gt4_pct": 0.0,
+   "gt2_pct": 4.90694,
+   "gt1_pct": 47.12352
+  },
+  "T68668_left_gt4_after_limit_total": false,
+  "bones": [
+   {
+    "name": "LowerTorso",
+    "head": [
+     0,
+     0,
+     0.7334
+    ],
+    "tail": [
+     0,
+     0,
+     1.25
+    ]
+   },
+   {
+    "name": "UpperTorso",
+    "head": [
+     0,
+     0,
+     1.25
+    ],
+    "tail": [
+     0,
+     0,
+     1.41961
+    ]
+   },
+   {
+    "name": "Head",
+    "head": [
+     0,
+     0,
+     1.41961
+    ],
+    "tail": [
+     0,
+     0,
+     1.78427
+    ]
+   },
+   {
+    "name": "LeftUpperArm",
+    "head": [
+     0.4,
+     0,
+     1.45137
+    ],
+    "tail": [
+     0.4,
+     0,
+     1.38003
+    ]
+   },
+   {
+    "name": "LeftLowerArm",
+    "head": [
+     0.4,
+     0,
+     1.38003
+    ],
+    "tail": [
+     0.4,
+     0,
+     1.34437
+    ]
+   },
+   {
+    "name": "LeftHand",
+    "head": [
+     0.4,
+     0,
+     1.34437
+    ],
+    "tail": [
+     0.4,
+     0,
+     1.3087
+    ]
+   },
+   {
+    "name": "RightUpperArm",
+    "head": [
+     -0.4,
+     0,
+     1.45137
+    ],
+    "tail": [
+     -0.4,
+     0,
+     1.38003
+    ]
+   },
+   {
+    "name": "RightLowerArm",
+    "head": [
+     -0.4,
+     0,
+     1.38003
+    ],
+    "tail": [
+     -0.4,
+     0,
+     1.34437
+    ]
+   },
+   {
+    "name": "RightHand",
+    "head": [
+     -0.4,
+     0,
+     1.34437
+    ],
+    "tail": [
+     -0.4,
+     0,
+     1.3087
+    ]
+   },
+   {
+    "name": "LeftUpperLeg",
+    "head": [
+     0.11997,
+     0,
+     0.7334
+    ],
+    "tail": [
+     0.11997,
+     0,
+     0.38993
+    ]
+   },
+   {
+    "name": "LeftLowerLeg",
+    "head": [
+     0.11997,
+     0,
+     0.38993
+    ],
+    "tail": [
+     0.11997,
+     0,
+     0.14366
+    ]
+   },
+   {
+    "name": "LeftFoot",
+    "head": [
+     0.11997,
+     0,
+     0.14366
+    ],
+    "tail": [
+     0.11997,
+     -0.1,
+     0.10692
+    ]
+   },
+   {
+    "name": "RightUpperLeg",
+    "head": [
+     -0.11997,
+     0,
+     0.7334
+    ],
+    "tail": [
+     -0.11997,
+     0,
+     0.38993
+    ]
+   },
+   {
+    "name": "RightLowerLeg",
+    "head": [
+     -0.11997,
+     0,
+     0.38993
+    ],
+    "tail": [
+     -0.11997,
+     0,
+     0.14366
+    ]
+   },
+   {
+    "name": "RightFoot",
+    "head": [
+     -0.11997,
+     0,
+     0.14366
+    ],
+    "tail": [
+     -0.11997,
+     -0.1,
+     0.10692
+    ]
+   }
+  ],
+  "findings": [
+   "Bone Heat con 15 huesos sobre la figura densa (21276 verts): 47.1% de vertices con >1 influencia, 4.9% con >2, 0.0% con >4 (max 3); top-4 renormalizado da error max 0.000% / p99 0.000% de la diagonal, top-2 0.45% / 0.22%; limit_total(4)+normalize deja 0 verts con >4 (bug T68668 no reproducido). Nota: Bone Heat nunca supera 3 influencias en esta malla (piezas desconectadas, huesos poco solapados), asi que limit_total(4) no tiene nada que recortar; solo top-2 pierde precision."
+  ]
+ },
+ "elapsed_s": 2.8
+}

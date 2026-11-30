@@ -1,0 +1,341 @@
+{
+ "rows": [
+  {
+   "variant": "A_default",
+   "src_has_custom_normals": false,
+   "import_objects": [
+    "MESH"
+   ],
+   "src_dimensions": [
+    2.5,
+    2.0,
+    2.6
+   ],
+   "imp_has_custom_normals": true,
+   "imp_dimensions": [
+    2.5,
+    2.0,
+    2.6
+   ],
+   "imp_location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "imp_rotation_deg": [
+    -1e-05,
+    0.0,
+    0.0
+   ],
+   "imp_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "imp_loops_tris": null,
+   "src_loops": 132,
+   "imp_loops": 132,
+   "unmatched_loops": 0,
+   "max_normal_diff_deg": 0.01499,
+   "mean_normal_diff_deg": 0.00182,
+   "loops_over_1deg": 0
+  },
+  {
+   "variant": "B_triangulate",
+   "src_has_custom_normals": false,
+   "import_objects": [
+    "MESH"
+   ],
+   "src_dimensions": [
+    2.5,
+    2.0,
+    2.6
+   ],
+   "imp_has_custom_normals": true,
+   "imp_dimensions": [
+    2.5,
+    2.0,
+    2.6
+   ],
+   "imp_location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "imp_rotation_deg": [
+    -1e-05,
+    0.0,
+    0.0
+   ],
+   "imp_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "imp_loops_tris": 66,
+   "src_loops": 132,
+   "imp_loops": 198,
+   "unmatched_loops": 0,
+   "max_normal_diff_deg": 0.01499,
+   "mean_normal_diff_deg": 0.00197,
+   "loops_over_1deg": 0
+  },
+  {
+   "variant": "C_weighted_normal",
+   "src_has_custom_normals": true,
+   "import_objects": [
+    "MESH"
+   ],
+   "src_dimensions": [
+    2.5,
+    2.0,
+    2.6
+   ],
+   "imp_has_custom_normals": true,
+   "imp_dimensions": [
+    2.5,
+    2.0,
+    2.6
+   ],
+   "imp_location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "imp_rotation_deg": [
+    -1e-05,
+    0.0,
+    0.0
+   ],
+   "imp_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "imp_loops_tris": null,
+   "src_loops": 132,
+   "imp_loops": 132,
+   "unmatched_loops": 0,
+   "max_normal_diff_deg": 0.01499,
+   "mean_normal_diff_deg": 0.00182,
+   "loops_over_1deg": 0
+  },
+  {
+   "variant": "D_wn_plus_triangulate",
+   "src_has_custom_normals": true,
+   "import_objects": [
+    "MESH"
+   ],
+   "src_dimensions": [
+    2.5,
+    2.0,
+    2.6
+   ],
+   "imp_has_custom_normals": true,
+   "imp_dimensions": [
+    2.5,
+    2.0,
+    2.6
+   ],
+   "imp_location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "imp_rotation_deg": [
+    -1e-05,
+    0.0,
+    0.0
+   ],
+   "imp_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "imp_loops_tris": 66,
+   "src_loops": 132,
+   "imp_loops": 198,
+   "unmatched_loops": 0,
+   "max_normal_diff_deg": 0.01499,
+   "mean_normal_diff_deg": 0.00197,
+   "loops_over_1deg": 0
+  },
+  {
+   "variant": "D_wn_triangulate_smooth_FACE",
+   "src_has_custom_normals": true,
+   "import_objects": [
+    "MESH"
+   ],
+   "src_dimensions": [
+    2.5,
+    2.0,
+    2.6
+   ],
+   "imp_has_custom_normals": true,
+   "imp_dimensions": [
+    2.5,
+    2.0,
+    2.6
+   ],
+   "imp_location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "imp_rotation_deg": [
+    -1e-05,
+    0.0,
+    0.0
+   ],
+   "imp_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "imp_loops_tris": 66,
+   "src_loops": 132,
+   "imp_loops": 198,
+   "unmatched_loops": 0,
+   "max_normal_diff_deg": 0.01499,
+   "mean_normal_diff_deg": 0.00197,
+   "loops_over_1deg": 0
+  },
+  {
+   "variant": "D_wn_triangulate_smooth_EDGE",
+   "src_has_custom_normals": true,
+   "import_objects": [
+    "MESH"
+   ],
+   "src_dimensions": [
+    2.5,
+    2.0,
+    2.6
+   ],
+   "imp_has_custom_normals": true,
+   "imp_dimensions": [
+    2.5,
+    2.0,
+    2.6
+   ],
+   "imp_location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "imp_rotation_deg": [
+    -1e-05,
+    0.0,
+    0.0
+   ],
+   "imp_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "imp_loops_tris": 66,
+   "src_loops": 132,
+   "imp_loops": 198,
+   "unmatched_loops": 0,
+   "max_normal_diff_deg": 0.01499,
+   "mean_normal_diff_deg": 0.00099,
+   "loops_over_1deg": 0
+  }
+ ],
+ "units": "",
+ "prop_blender_verts": 32,
+ "prop_tris": 66,
+ "prop_gpu_verts": 108,
+ "gltf_prop": {
+  "position_accessors": [
+   {
+    "count": 108,
+    "min": [
+     -1,
+     -1,
+     -1
+    ],
+    "max": [
+     1.5,
+     1.6,
+     1
+    ]
+   }
+  ],
+  "position_count_total": 108,
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "tris": 66,
+  "nodes": [
+   {
+    "name": "prop"
+   }
+  ]
+ },
+ "gltf_position_count_equals_gpu": true,
+ "gltf_cube_obj_at_z1": {
+  "accessor_min": [
+   -1,
+   -1,
+   -1
+  ],
+  "accessor_max": [
+   1,
+   1,
+   1
+  ],
+  "node_translation": [
+   0,
+   1,
+   0
+  ],
+  "world_y_range": [
+   0,
+   2
+  ],
+  "world_z_range": [
+   -1,
+   1
+  ]
+ },
+ "gltf_cube_verts_at_z1": {
+  "accessor_min": [
+   -1,
+   0,
+   -1
+  ],
+  "accessor_max": [
+   1,
+   2,
+   1
+  ],
+  "node_translation": [
+   0,
+   0,
+   0
+  ],
+  "world_y_range": [
+   0,
+   2
+  ],
+  "world_z_range": [
+   -1,
+   1
+  ]
+ },
+ "fbx_defaults": {
+  "global_scale": 1.0,
+  "apply_unit_scale": true,
+  "axis_forward": "-Z",
+  "axis_up": "Y",
+  "apply_scale_options": "FBX_SCALE_NONE",
+  "mesh_smooth_type": "OFF",
+  "use_triangles": false,
+  "bake_space_transform": false,
+  "use_mesh_modifiers": true,
+  "add_leaf_bones": true
+ },
+ "description": "Prop from L1 (Smooth by Angle 30, seams on sharp edges, ANGLE_BASED unwrap). glTF: export_format GLB, default settings, GLB JSON parsed with struct+json; POSITION count summed over primitives vs the L1 GPU-vertex count of the same mesh. Cube check: 2 m cube at z 0..2 in two ways (object at (0,0,1) -> node translation; or vertices offset -> accessor values). FBX: defaults read from the operator RNA; each variant exported and re-imported into a clean scene; objects' dimensions/location/rotation/scale reported. Normal comparison: for every re-imported loop find the source loop with same world position + face normal (6D nearest, match tolerance 1e-3) and report the angle between corner normals (max/mean; loops over 1 deg)."
+}

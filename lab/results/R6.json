@@ -1,0 +1,324 @@
+{
+ "id": "R6",
+ "desc": "R1 tube with the cheap topology (rings -4,-2,-0.4,+0.4,2,4), linear weights w=0.4 r, bones b1/b2 with the pivot (and bone heads) displaced from the tube axis by pivot_offset_r along +Z (outer side of the bend, towards the elbow tip) or -Z (inner side, -0.25). 'loops_centered_on_pivot' and 'loops_fixed' are identical because the displacement is perpendicular to the tube axis (loop x positions and weight gradient centre do not change): both are run to confirm (identical=True). outer_elong = polyline length of the midpoints of the two topmost (+Z) verts of each ring with |x|<=2 r, deformed / rest (4.0). min_section is M2's definition about the (displaced) bend axis; min_section_rel divides by that case's rest value.",
+ "params": {
+  "offsets_r": [
+   0.0,
+   0.25,
+   0.5,
+   -0.25
+  ],
+  "angles": [
+   90,
+   135
+  ],
+  "variants_identical": true
+ },
+ "results": [
+  {
+   "loops": "loops_centered_on_pivot",
+   "pivot_offset_r": 0.0,
+   "angle": 90,
+   "vol_ratio": 0.95,
+   "min_section": 0.55358,
+   "min_section_rest": 0.55358,
+   "min_section_rel": 1.0,
+   "self_x": 7,
+   "self_x_rest": 0,
+   "rmax": 1.0,
+   "min_section_off_pivot_ring": 0.55358,
+   "outer_elong": 1.26806,
+   "score": 0.95
+  },
+  {
+   "loops": "loops_centered_on_pivot",
+   "pivot_offset_r": 0.0,
+   "angle": 135,
+   "vol_ratio": 0.91464,
+   "min_section": 0.55358,
+   "min_section_rest": 0.55358,
+   "min_section_rel": 1.0,
+   "self_x": 19,
+   "self_x_rest": 0,
+   "rmax": 1.0,
+   "min_section_off_pivot_ring": 0.55358,
+   "outer_elong": 1.30331,
+   "score": 0.91464
+  },
+  {
+   "loops": "loops_centered_on_pivot",
+   "pivot_offset_r": 0.25,
+   "angle": 90,
+   "vol_ratio": 0.91875,
+   "min_section": 0.42143,
+   "min_section_rest": 0.42143,
+   "min_section_rel": 1.0,
+   "self_x": 17,
+   "self_x_rest": 0,
+   "rmax": 1.00675,
+   "min_section_off_pivot_ring": 0.42143,
+   "outer_elong": 1.17967,
+   "score": 0.91875
+  },
+  {
+   "loops": "loops_centered_on_pivot",
+   "pivot_offset_r": 0.25,
+   "angle": 135,
+   "vol_ratio": 0.89255,
+   "min_section": 0.42143,
+   "min_section_rest": 0.42143,
+   "min_section_rel": 1.0,
+   "self_x": 34,
+   "self_x_rest": 0,
+   "rmax": 0.93842,
+   "min_section_off_pivot_ring": 0.42143,
+   "outer_elong": 1.18783,
+   "score": 0.89255
+  },
+  {
+   "loops": "loops_centered_on_pivot",
+   "pivot_offset_r": 0.5,
+   "angle": 90,
+   "vol_ratio": 0.8875,
+   "min_section": 0.41685,
+   "min_section_rest": 0.41685,
+   "min_section_rel": 1.0,
+   "self_x": 19,
+   "self_x_rest": 0,
+   "rmax": 1.00675,
+   "min_section_off_pivot_ring": 0.41685,
+   "outer_elong": 1.09129,
+   "score": 0.8875
+  },
+  {
+   "loops": "loops_centered_on_pivot",
+   "pivot_offset_r": 0.5,
+   "angle": 135,
+   "vol_ratio": 0.87045,
+   "min_section": 0.41685,
+   "min_section_rest": 0.41685,
+   "min_section_rel": 1.0,
+   "self_x": 67,
+   "self_x_rest": 0,
+   "rmax": 0.98491,
+   "min_section_off_pivot_ring": 0.41685,
+   "outer_elong": 1.07234,
+   "score": 0.87045
+  },
+  {
+   "loops": "loops_centered_on_pivot",
+   "pivot_offset_r": -0.25,
+   "angle": 90,
+   "vol_ratio": 0.98125,
+   "min_section": 0.42143,
+   "min_section_rest": 0.42143,
+   "min_section_rel": 1.0,
+   "self_x": 8,
+   "self_x_rest": 0,
+   "rmax": 1.23468,
+   "min_section_off_pivot_ring": 0.42143,
+   "outer_elong": 1.35645,
+   "score": 0.98125
+  },
+  {
+   "loops": "loops_centered_on_pivot",
+   "pivot_offset_r": -0.25,
+   "angle": 135,
+   "vol_ratio": 0.93674,
+   "min_section": 0.42143,
+   "min_section_rest": 0.42143,
+   "min_section_rel": 1.0,
+   "self_x": 8,
+   "self_x_rest": 0,
+   "rmax": 1.23468,
+   "min_section_off_pivot_ring": 0.42143,
+   "outer_elong": 1.4188,
+   "score": 0.93674
+  },
+  {
+   "loops": "loops_fixed",
+   "pivot_offset_r": 0.0,
+   "angle": 90,
+   "vol_ratio": 0.95,
+   "min_section": 0.55358,
+   "min_section_rest": 0.55358,
+   "min_section_rel": 1.0,
+   "self_x": 7,
+   "self_x_rest": 0,
+   "rmax": 1.0,
+   "min_section_off_pivot_ring": 0.55358,
+   "outer_elong": 1.26806,
+   "score": 0.95
+  },
+  {
+   "loops": "loops_fixed",
+   "pivot_offset_r": 0.0,
+   "angle": 135,
+   "vol_ratio": 0.91464,
+   "min_section": 0.55358,
+   "min_section_rest": 0.55358,
+   "min_section_rel": 1.0,
+   "self_x": 19,
+   "self_x_rest": 0,
+   "rmax": 1.0,
+   "min_section_off_pivot_ring": 0.55358,
+   "outer_elong": 1.30331,
+   "score": 0.91464
+  },
+  {
+   "loops": "loops_fixed",
+   "pivot_offset_r": 0.25,
+   "angle": 90,
+   "vol_ratio": 0.91875,
+   "min_section": 0.42143,
+   "min_section_rest": 0.42143,
+   "min_section_rel": 1.0,
+   "self_x": 17,
+   "self_x_rest": 0,
+   "rmax": 1.00675,
+   "min_section_off_pivot_ring": 0.42143,
+   "outer_elong": 1.17967,
+   "score": 0.91875
+  },
+  {
+   "loops": "loops_fixed",
+   "pivot_offset_r": 0.25,
+   "angle": 135,
+   "vol_ratio": 0.89255,
+   "min_section": 0.42143,
+   "min_section_rest": 0.42143,
+   "min_section_rel": 1.0,
+   "self_x": 34,
+   "self_x_rest": 0,
+   "rmax": 0.93842,
+   "min_section_off_pivot_ring": 0.42143,
+   "outer_elong": 1.18783,
+   "score": 0.89255
+  },
+  {
+   "loops": "loops_fixed",
+   "pivot_offset_r": 0.5,
+   "angle": 90,
+   "vol_ratio": 0.8875,
+   "min_section": 0.41685,
+   "min_section_rest": 0.41685,
+   "min_section_rel": 1.0,
+   "self_x": 19,
+   "self_x_rest": 0,
+   "rmax": 1.00675,
+   "min_section_off_pivot_ring": 0.41685,
+   "outer_elong": 1.09129,
+   "score": 0.8875
+  },
+  {
+   "loops": "loops_fixed",
+   "pivot_offset_r": 0.5,
+   "angle": 135,
+   "vol_ratio": 0.87045,
+   "min_section": 0.41685,
+   "min_section_rest": 0.41685,
+   "min_section_rel": 1.0,
+   "self_x": 67,
+   "self_x_rest": 0,
+   "rmax": 0.98491,
+   "min_section_off_pivot_ring": 0.41685,
+   "outer_elong": 1.07234,
+   "score": 0.87045
+  },
+  {
+   "loops": "loops_fixed",
+   "pivot_offset_r": -0.25,
+   "angle": 90,
+   "vol_ratio": 0.98125,
+   "min_section": 0.42143,
+   "min_section_rest": 0.42143,
+   "min_section_rel": 1.0,
+   "self_x": 8,
+   "self_x_rest": 0,
+   "rmax": 1.23468,
+   "min_section_off_pivot_ring": 0.42143,
+   "outer_elong": 1.35645,
+   "score": 0.98125
+  },
+  {
+   "loops": "loops_fixed",
+   "pivot_offset_r": -0.25,
+   "angle": 135,
+   "vol_ratio": 0.93674,
+   "min_section": 0.42143,
+   "min_section_rest": 0.42143,
+   "min_section_rel": 1.0,
+   "self_x": 8,
+   "self_x_rest": 0,
+   "rmax": 1.23468,
+   "min_section_off_pivot_ring": 0.42143,
+   "outer_elong": 1.4188,
+   "score": 0.93674
+  }
+ ],
+ "summary": {
+  "best": {
+   "90": {
+    "best_volume_offset": -0.25,
+    "vol_ratio": 0.98125,
+    "best_length_offset": 0.5,
+    "outer_elong": 1.09129,
+    "by_offset": {
+     "0.0": {
+      "vol": 0.95,
+      "elong": 1.26806,
+      "sec_rel": 1.0
+     },
+     "0.25": {
+      "vol": 0.91875,
+      "elong": 1.17967,
+      "sec_rel": 1.0
+     },
+     "0.5": {
+      "vol": 0.8875,
+      "elong": 1.09129,
+      "sec_rel": 1.0
+     },
+     "-0.25": {
+      "vol": 0.98125,
+      "elong": 1.35645,
+      "sec_rel": 1.0
+     }
+    }
+   },
+   "135": {
+    "best_volume_offset": -0.25,
+    "vol_ratio": 0.93674,
+    "best_length_offset": 0.5,
+    "outer_elong": 1.07234,
+    "by_offset": {
+     "0.0": {
+      "vol": 0.91464,
+      "elong": 1.30331,
+      "sec_rel": 1.0
+     },
+     "0.25": {
+      "vol": 0.89255,
+      "elong": 1.18783,
+      "sec_rel": 1.0
+     },
+     "0.5": {
+      "vol": 0.87045,
+      "elong": 1.07234,
+      "sec_rel": 1.0
+     },
+     "-0.25": {
+      "vol": 0.93674,
+      "elong": 1.4188,
+      "sec_rel": 1.0
+     }
+    }
+   }
+  },
+  "variants_identical": true,
+  "findings": [
+   "Desplazar el pivote del codo (cheap 2 bucles): a 90/135 deg el mejor volumen es con offset -0.25/-0.25 r (vol 0.981/0.937) y la longitud exterior mas cercana a 1 con 0.50/0.50 r (elong 1.091/1.072); offset 0: vol 0.950/0.915, elong 1.268/1.303. Trade-off: offset +0.5 r acerca la longitud exterior a 1 pero pierde volumen (0.888/0.870) y sube self_x; min_section_rel = 1 en todos porque los anillos +-0.4 r son rigidos."
+  ]
+ },
+ "elapsed_s": 0.1
+}

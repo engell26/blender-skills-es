@@ -1,0 +1,9 @@
+{
+  "name": "blender-juegos",
+  "version": "0.1.0",
+  "description": "Low poly para juegos con reglas medidas: malla técnica, presupuesto, estilo, personajes, conversión high→low, LOD/colisión y rigging",
+  "author": { "name": "engell26" },
+  "repository": "https://github.com/engell26/blender-skills-es",
+  "license": "MIT",
+  "keywords": ["blender", "lowpoly", "game-dev", "rigging", "lod"]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "blender-fundamentos",
+  "version": "0.1.0",
+  "description": "Modelado universal en Blender 5.x con reglas medidas: box modeling, topología, subdivisión, forma, hard surface, higiene de malla y herramientas",
+  "author": { "name": "engell26" },
+  "repository": "https://github.com/engell26/blender-skills-es",
+  "license": "MIT",
+  "keywords": ["blender", "modeling", "topology", "subdivision", "hard-surface"]
+}

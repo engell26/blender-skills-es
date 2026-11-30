@@ -1,0 +1,78 @@
+{
+ "description": "Bevelled cube (half-size 1, ANGLE limit, shade smooth): max angle between evaluated corner normals and the true face normal over corners of the big flat faces (area > 50% of largest), for no fix, Weighted Normal (FACE_AREA, keep_sharp) after Bevel, and Bevel harden_normals.",
+ "units": "bevel width in meters; deviations in degrees",
+ "rows": [
+  {
+   "width": 0.02,
+   "segments": 1,
+   "max_dev_deg_none": 28.88637,
+   "big_faces": 6,
+   "max_dev_deg_weighted_normal": 0.81343,
+   "max_dev_deg_harden_normals": 0.0
+  },
+  {
+   "width": 0.02,
+   "segments": 2,
+   "max_dev_deg_none": 14.69426,
+   "big_faces": 6,
+   "max_dev_deg_weighted_normal": 0.24408,
+   "max_dev_deg_harden_normals": 0.0
+  },
+  {
+   "width": 0.02,
+   "segments": 3,
+   "max_dev_deg_none": 10.5604,
+   "big_faces": 6,
+   "max_dev_deg_weighted_normal": 0.1125,
+   "max_dev_deg_harden_normals": 0.0
+  },
+  {
+   "width": 0.05,
+   "segments": 1,
+   "max_dev_deg_none": 28.88637,
+   "big_faces": 6,
+   "max_dev_deg_weighted_normal": 2.0508,
+   "max_dev_deg_harden_normals": 0.0
+  },
+  {
+   "width": 0.05,
+   "segments": 2,
+   "max_dev_deg_none": 14.6942,
+   "big_faces": 6,
+   "max_dev_deg_weighted_normal": 0.61108,
+   "max_dev_deg_harden_normals": 0.0
+  },
+  {
+   "width": 0.05,
+   "segments": 3,
+   "max_dev_deg_none": 10.56039,
+   "big_faces": 6,
+   "max_dev_deg_weighted_normal": 0.28196,
+   "max_dev_deg_harden_normals": 0.0
+  },
+  {
+   "width": 0.1,
+   "segments": 1,
+   "max_dev_deg_none": 28.88637,
+   "big_faces": 6,
+   "max_dev_deg_weighted_normal": 4.15262,
+   "max_dev_deg_harden_normals": 0.0
+  },
+  {
+   "width": 0.1,
+   "segments": 2,
+   "max_dev_deg_none": 14.69428,
+   "big_faces": 6,
+   "max_dev_deg_weighted_normal": 1.25887,
+   "max_dev_deg_harden_normals": 0.0
+  },
+  {
+   "width": 0.1,
+   "segments": 3,
+   "max_dev_deg_none": 10.56045,
+   "big_faces": 6,
+   "max_dev_deg_weighted_normal": 0.58825,
+   "max_dev_deg_harden_normals": 0.0
+  }
+ ]
+}

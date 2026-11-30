@@ -1,0 +1,53 @@
+{
+ "description": "Sphere built three ways, Subsurf level 3: radial error |r-r_mean|/r_mean (max, std) of evaluated verts, split between verts within 15 deg of a cage vertex of valence != 4 (poles) and the rest.",
+ "units": "errors are fractions of r_mean (dimensionless); r_mean in meters (cage radius 1 m)",
+ "rows": [
+  {
+   "construction": "uv_sphere_16x8",
+   "cage_verts": 114,
+   "eval_verts": 7682,
+   "r_mean": 0.96233,
+   "max_err": 0.02157,
+   "std_err": 0.00992,
+   "max_err_near_poles": 0.02157,
+   "max_err_elsewhere": 0.01521,
+   "verts_near_poles": 610
+  },
+  {
+   "construction": "quad_sphere_2cuts",
+   "cage_verts": 56,
+   "eval_verts": 3458,
+   "r_mean": 0.92448,
+   "max_err": 0.04087,
+   "std_err": 0.01619,
+   "max_err_near_poles": 0.02478,
+   "max_err_elsewhere": 0.04087,
+   "verts_near_poles": 728
+  },
+  {
+   "construction": "quad_sphere_4cuts",
+   "cage_verts": 152,
+   "eval_verts": 9602,
+   "r_mean": 0.97197,
+   "max_err": 0.01997,
+   "std_err": 0.00828,
+   "max_err_near_poles": 0.01303,
+   "max_err_elsewhere": 0.01997,
+   "verts_near_poles": 2144
+  }
+ ],
+ "cage_valence_histogram": {
+  "uv_sphere_16x8": {
+   "4": 112,
+   "16": 2
+  },
+  "quad_sphere_2cuts": {
+   "3": 8,
+   "4": 48
+  },
+  "quad_sphere_4cuts": {
+   "3": 8,
+   "4": 144
+  }
+ }
+}

@@ -1,0 +1,11 @@
+# Notas privadas del proyecto
+LECCIONES.md
+PLAN-*.md
+# Python
+__pycache__/
+*.pyc
+# Blender
+*.blend1
+docs/evolucion.png
+docs/caras_2_vs_3.png
+plugins/blender-fundamentos/skills/blender-box-modeling/examples/coronel/*.png

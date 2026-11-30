@@ -1,0 +1,284 @@
+{
+ "description": "Defaults read from the 5.3 API: modifier defaults by adding a fresh modifier and reading its properties; operator defaults via bpy.ops.X.get_rna_type().properties[...].default (angles in radians, *_deg added); bake settings from scene.render.bake after --factory-startup.",
+ "units": "as in the API",
+ "rows": [
+  {
+   "item": "WeightedNormal modifier",
+   "prop": "weight",
+   "default": 50
+  },
+  {
+   "item": "WeightedNormal modifier",
+   "prop": "mode",
+   "default": "FACE_AREA"
+  },
+  {
+   "item": "WeightedNormal modifier",
+   "prop": "thresh",
+   "default": 0.01
+  },
+  {
+   "item": "WeightedNormal modifier",
+   "prop": "keep_sharp",
+   "default": false
+  },
+  {
+   "item": "WeightedNormal modifier",
+   "prop": "use_face_influence",
+   "default": false
+  },
+  {
+   "item": "Triangulate modifier",
+   "prop": "quad_method",
+   "default": "SHORTEST_DIAGONAL"
+  },
+  {
+   "item": "Triangulate modifier",
+   "prop": "ngon_method",
+   "default": "BEAUTY"
+  },
+  {
+   "item": "Triangulate modifier",
+   "prop": "min_vertices",
+   "default": 4
+  },
+  {
+   "item": "Triangulate modifier",
+   "prop": "keep_custom_normals",
+   "default": false
+  },
+  {
+   "item": "Decimate modifier",
+   "prop": "decimate_type",
+   "default": "COLLAPSE"
+  },
+  {
+   "item": "Decimate modifier",
+   "prop": "ratio",
+   "default": 1.0
+  },
+  {
+   "item": "Decimate modifier",
+   "prop": "iterations",
+   "default": 0
+  },
+  {
+   "item": "Decimate modifier",
+   "prop": "angle_limit",
+   "default": 0.08727
+  },
+  {
+   "item": "Decimate modifier",
+   "prop": "vertex_group",
+   "default": ""
+  },
+  {
+   "item": "Decimate modifier",
+   "prop": "invert_vertex_group",
+   "default": false
+  },
+  {
+   "item": "Decimate modifier",
+   "prop": "use_collapse_triangulate",
+   "default": false
+  },
+  {
+   "item": "Decimate modifier",
+   "prop": "use_symmetry",
+   "default": false
+  },
+  {
+   "item": "Decimate modifier",
+   "prop": "symmetry_axis",
+   "default": "X"
+  },
+  {
+   "item": "Decimate modifier",
+   "prop": "vertex_group_factor",
+   "default": 1.0
+  },
+  {
+   "item": "Decimate modifier",
+   "prop": "use_dissolve_boundaries",
+   "default": false
+  },
+  {
+   "item": "Decimate modifier",
+   "prop": "delimit",
+   "default": []
+  },
+  {
+   "item": "Decimate modifier",
+   "prop": "face_count",
+   "default": 0
+  },
+  {
+   "item": "bpy.ops.object.shade_smooth_by_angle",
+   "prop": "angle",
+   "default": 0.5236
+  },
+  {
+   "item": "bpy.ops.object.shade_smooth_by_angle",
+   "prop": "keep_sharp_edges",
+   "default": true
+  },
+  {
+   "item": "bpy.ops.object.shade_smooth_by_angle",
+   "prop": "angle_deg",
+   "default": 30.0
+  },
+  {
+   "item": "bpy.ops.object.shade_smooth_by_angle",
+   "prop": "(all properties)",
+   "default": [
+    "angle",
+    "keep_sharp_edges"
+   ]
+  },
+  {
+   "item": "bpy.ops.object.shade_auto_smooth",
+   "prop": "angle",
+   "default": 0.5236
+  },
+  {
+   "item": "bpy.ops.object.shade_auto_smooth",
+   "prop": "angle_deg",
+   "default": 30.0
+  },
+  {
+   "item": "bpy.ops.object.shade_auto_smooth",
+   "prop": "(all properties)",
+   "default": [
+    "angle",
+    "use_auto_smooth"
+   ]
+  },
+  {
+   "item": "bpy.ops.uv.smart_project",
+   "prop": "angle_limit",
+   "default": 1.15192
+  },
+  {
+   "item": "bpy.ops.uv.smart_project",
+   "prop": "island_margin",
+   "default": 0.0
+  },
+  {
+   "item": "bpy.ops.uv.smart_project",
+   "prop": "angle_limit_deg",
+   "default": 66.0
+  },
+  {
+   "item": "bpy.ops.uv.smart_project",
+   "prop": "(all properties)",
+   "default": [
+    "angle_limit",
+    "area_weight",
+    "correct_aspect",
+    "island_margin",
+    "margin_method",
+    "rotate_method",
+    "scale_to_bounds"
+   ]
+  },
+  {
+   "item": "bpy.ops.uv.unwrap",
+   "prop": "method",
+   "default": "CONFORMAL"
+  },
+  {
+   "item": "bpy.ops.uv.unwrap",
+   "prop": "margin",
+   "default": 0.001
+  },
+  {
+   "item": "bpy.ops.uv.unwrap",
+   "prop": "(all properties)",
+   "default": [
+    "correct_aspect",
+    "fill_holes",
+    "iterations",
+    "margin",
+    "margin_method",
+    "method",
+    "no_flip",
+    "use_original_bounds",
+    "use_subsurf_data",
+    "use_weights",
+    "weight_factor",
+    "weight_group"
+   ]
+  },
+  {
+   "item": "bpy.ops.uv.pack_islands",
+   "prop": "margin_method",
+   "default": "SCALED"
+  },
+  {
+   "item": "bpy.ops.uv.pack_islands",
+   "prop": "margin",
+   "default": 0.001
+  },
+  {
+   "item": "bpy.ops.uv.pack_islands",
+   "prop": "(all properties)",
+   "default": [
+    "margin",
+    "margin_method",
+    "merge_overlap",
+    "pin",
+    "pin_method",
+    "rotate",
+    "rotate_method",
+    "scale",
+    "shape_method",
+    "udim_source"
+   ]
+  },
+  {
+   "item": "scene.render.bake (factory startup)",
+   "prop": "margin",
+   "default": 16
+  },
+  {
+   "item": "scene.render.bake (factory startup)",
+   "prop": "margin_type",
+   "default": "ADJACENT_FACES"
+  },
+  {
+   "item": "scene.render.bake (factory startup)",
+   "prop": "use_cage",
+   "default": false
+  },
+  {
+   "item": "scene.render.bake (factory startup)",
+   "prop": "cage_extrusion",
+   "default": 0.0
+  },
+  {
+   "item": "scene.render.bake (factory startup)",
+   "prop": "max_ray_distance",
+   "default": 0.0
+  },
+  {
+   "item": "scene.render.bake (factory startup)",
+   "prop": "normal_space",
+   "default": "TANGENT"
+  },
+  {
+   "item": "scene.render.bake (factory startup)",
+   "prop": "normal_r",
+   "default": "POS_X"
+  },
+  {
+   "item": "scene.render.bake (factory startup)",
+   "prop": "normal_g",
+   "default": "POS_Y"
+  },
+  {
+   "item": "scene.render.bake (factory startup)",
+   "prop": "normal_b",
+   "default": "POS_Z"
+  }
+ ]
+}

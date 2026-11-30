@@ -1,0 +1,121 @@
+{
+ "description": "Silhouette error of an N-sided cylinder (radius 1): sagitta s=1-cos(pi/N); pixel error = s*H/2 for diameter spanning H px; ss2_* = mid-height ring after Subsurf level 2 on the raw cylinder (radial ripple = (max_r-min_r)/mean_r).",
+ "units": "sagitta in meters (radius 1) and % of radius; err_px_* in pixels; angles in degrees",
+ "rows": [
+  {
+   "N": 6,
+   "facet_angle_deg": 60.0,
+   "sagitta": 0.13397,
+   "sagitta_pct_radius": 13.39746,
+   "err_px_H100": 6.69873,
+   "err_px_H500": 33.49365,
+   "err_px_H1000": 66.9873,
+   "err_px_H2000": 133.9746,
+   "ss2_mid_ring_mean_radius": 0.77276,
+   "ss2_ripple": 0.01478
+  },
+  {
+   "N": 8,
+   "facet_angle_deg": 45.0,
+   "sagitta": 0.07612,
+   "sagitta_pct_radius": 7.61205,
+   "err_px_H100": 3.80602,
+   "err_px_H500": 19.03012,
+   "err_px_H1000": 38.06023,
+   "err_px_H2000": 76.12047,
+   "ss2_mid_ring_mean_radius": 0.84229,
+   "ss2_ripple": 0.01478
+  },
+  {
+   "N": 12,
+   "facet_angle_deg": 30.0,
+   "sagitta": 0.03407,
+   "sagitta_pct_radius": 3.40742,
+   "err_px_H100": 1.70371,
+   "err_px_H500": 8.51854,
+   "err_px_H1000": 17.03709,
+   "err_px_H2000": 34.07417,
+   "ss2_mid_ring_mean_radius": 0.8953,
+   "ss2_ripple": 0.01552
+  },
+  {
+   "N": 16,
+   "facet_angle_deg": 22.5,
+   "sagitta": 0.01921,
+   "sagitta_pct_radius": 1.92147,
+   "err_px_H100": 0.96074,
+   "err_px_H500": 4.80368,
+   "err_px_H1000": 9.60736,
+   "err_px_H2000": 19.21472,
+   "ss2_mid_ring_mean_radius": 0.91454,
+   "ss2_ripple": 0.01589
+  },
+  {
+   "N": 24,
+   "facet_angle_deg": 15.0,
+   "sagitta": 0.00856,
+   "sagitta_pct_radius": 0.85551,
+   "err_px_H100": 0.42776,
+   "err_px_H500": 2.13878,
+   "err_px_H1000": 4.27757,
+   "err_px_H2000": 8.55514,
+   "ss2_mid_ring_mean_radius": 0.92851,
+   "ss2_ripple": 0.01618
+  },
+  {
+   "N": 32,
+   "facet_angle_deg": 11.25,
+   "sagitta": 0.00482,
+   "sagitta_pct_radius": 0.48153,
+   "err_px_H100": 0.24076,
+   "err_px_H500": 1.20382,
+   "err_px_H1000": 2.40764,
+   "err_px_H2000": 4.81527,
+   "ss2_mid_ring_mean_radius": 0.93344,
+   "ss2_ripple": 0.01628
+  },
+  {
+   "N": 48,
+   "facet_angle_deg": 7.5,
+   "sagitta": 0.00214,
+   "sagitta_pct_radius": 0.21411,
+   "err_px_H100": 0.10705,
+   "err_px_H500": 0.53527,
+   "err_px_H1000": 1.07054,
+   "err_px_H2000": 2.14108,
+   "ss2_mid_ring_mean_radius": 0.93698,
+   "ss2_ripple": 0.01636
+  },
+  {
+   "N": 64,
+   "facet_angle_deg": 5.625,
+   "sagitta": 0.0012,
+   "sagitta_pct_radius": 0.12045,
+   "err_px_H100": 0.06023,
+   "err_px_H500": 0.30114,
+   "err_px_H1000": 0.60227,
+   "err_px_H2000": 1.20454,
+   "ss2_mid_ring_mean_radius": 0.93822,
+   "ss2_ripple": 0.01639
+  },
+  {
+   "N": 96,
+   "facet_angle_deg": 3.75,
+   "sagitta": 0.00054,
+   "sagitta_pct_radius": 0.05354,
+   "err_px_H100": 0.02677,
+   "err_px_H500": 0.13385,
+   "err_px_H1000": 0.26771,
+   "err_px_H2000": 0.53541,
+   "ss2_mid_ring_mean_radius": 0.9391,
+   "ss2_ripple": 0.0164
+  }
+ ],
+ "min_N_for_error_below_1px": {
+  "H100": 16,
+  "H500": 36,
+  "H1000": 50,
+  "H2000": 71
+ },
+ "min_N_formula": "N_min = floor(pi / acos(1 - 2/H)) + 1   (from (1-cos(pi/N))*H/2 < 1)"
+}

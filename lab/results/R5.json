@@ -1,0 +1,178 @@
+{
+ "id": "R5",
+ "desc": "Same cases as R1 (full topology, w=0.4 r, 90/135 deg) and R2 variant a (90/180 deg) with Armature modifier use_deform_preserve_volume False (LBS) vs True (DQS). bulge = vol_ratio > 1.05 or rmax > 1.1 r (rmax: R1 max distance of the joint-region verts to the deformed bone polyline; R2 max radial distance from the forearm axis). Roblox is LBS; DQS is reference only (Unity/Unreal).",
+ "params": {
+  "bulge_vol": 1.05,
+  "bulge_rmax": 1.1
+ },
+ "results": [
+  {
+   "case": "R1 hinge w=0.4",
+   "mode": "LBS",
+   "angle": 90,
+   "vol_ratio": 0.98125,
+   "min_section": 0.2706,
+   "min_section_rel": 0.70711,
+   "section_min": null,
+   "section_min_pos": null,
+   "rmax": 1.0,
+   "outer_elong": 1.29363,
+   "self_x": 35,
+   "self_x_rest": 0,
+   "bulge": false
+  },
+  {
+   "case": "R1 hinge w=0.4",
+   "mode": "LBS",
+   "angle": 135,
+   "vol_ratio": 0.96799,
+   "min_section": 0.14645,
+   "min_section_rel": 0.38268,
+   "section_min": null,
+   "section_min_pos": null,
+   "rmax": 1.0,
+   "outer_elong": 1.34315,
+   "self_x": 101,
+   "self_x_rest": 0,
+   "bulge": false
+  },
+  {
+   "case": "R2 twist variant a",
+   "mode": "LBS",
+   "angle": 90,
+   "vol_ratio": 0.96891,
+   "min_section": 0.47947,
+   "min_section_rel": null,
+   "section_min": 0.47947,
+   "section_min_pos": 5.9,
+   "rmax": 1.0,
+   "outer_elong": null,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "bulge": false
+  },
+  {
+   "case": "R2 twist variant a",
+   "mode": "LBS",
+   "angle": 180,
+   "vol_ratio": 0.94365,
+   "min_section": 0.0,
+   "min_section_rel": null,
+   "section_min": 0.0,
+   "section_min_pos": 6.0,
+   "rmax": 1.0,
+   "outer_elong": null,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "bulge": false
+  },
+  {
+   "case": "R1 hinge w=0.4",
+   "mode": "DQS",
+   "angle": 90,
+   "vol_ratio": 0.99619,
+   "min_section": 0.38268,
+   "min_section_rel": 1.0,
+   "section_min": null,
+   "section_min_pos": null,
+   "rmax": 1.0198,
+   "outer_elong": 1.3631,
+   "self_x": 35,
+   "self_x_rest": 0,
+   "bulge": false
+  },
+  {
+   "case": "R1 hinge w=0.4",
+   "mode": "DQS",
+   "angle": 135,
+   "vol_ratio": 0.99151,
+   "min_section": 0.38268,
+   "min_section_rel": 1.0,
+   "section_min": null,
+   "section_min_pos": null,
+   "rmax": 1.0198,
+   "outer_elong": 1.53784,
+   "self_x": 113,
+   "self_x_rest": 0,
+   "bulge": false
+  },
+  {
+   "case": "R2 twist variant a",
+   "mode": "DQS",
+   "angle": 90,
+   "vol_ratio": 0.99339,
+   "min_section": 0.87661,
+   "min_section_rel": null,
+   "section_min": 0.87661,
+   "section_min_pos": 6.1,
+   "rmax": 1.0,
+   "outer_elong": null,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "bulge": false
+  },
+  {
+   "case": "R2 twist variant a",
+   "mode": "DQS",
+   "angle": 180,
+   "vol_ratio": 0.98338,
+   "min_section": 0.63431,
+   "min_section_rel": null,
+   "section_min": 0.63431,
+   "section_min_pos": 5.9,
+   "rmax": 1.0,
+   "outer_elong": null,
+   "self_x": 0,
+   "self_x_rest": 0,
+   "bulge": false
+  }
+ ],
+ "summary": {
+  "diffs": [
+   {
+    "case": "R1 hinge w=0.4",
+    "angle": 90,
+    "d_vol": 0.01494,
+    "d_rmax": 0.0198,
+    "dqs_bulges": false,
+    "lbs_bulges": false,
+    "d_min_section": 0.11209,
+    "d_section_min": 0
+   },
+   {
+    "case": "R1 hinge w=0.4",
+    "angle": 135,
+    "d_vol": 0.02352,
+    "d_rmax": 0.0198,
+    "dqs_bulges": false,
+    "lbs_bulges": false,
+    "d_min_section": 0.23624,
+    "d_section_min": 0
+   },
+   {
+    "case": "R2 twist variant a",
+    "angle": 90,
+    "d_vol": 0.02448,
+    "d_rmax": 0.0,
+    "dqs_bulges": false,
+    "lbs_bulges": false,
+    "d_min_section": 0.39714,
+    "d_section_min": 0.39714
+   },
+   {
+    "case": "R2 twist variant a",
+    "angle": 180,
+    "d_vol": 0.03973,
+    "d_rmax": 0.0,
+    "dqs_bulges": false,
+    "lbs_bulges": false,
+    "d_min_section": 0.63431,
+    "d_section_min": 0.63431
+   }
+  ],
+  "findings": [
+   "DQS (preserve volume) vs LBS: R1 w=0.4 90 deg vol +0.015, rmax +0.020; R1 w=0.4 135 deg vol +0.024, rmax +0.020; R2 a 90 deg vol +0.024, rmax +0.000; R2 a 180 deg vol +0.040, rmax +0.000; ningun caso supera vol 1.05 ni rmax 1.1 r (LBS tampoco). Roblox es LBS; DQS solo de referencia (Unity/Unreal)."
+  ]
+ },
+ "elapsed_s": 0.2
+}

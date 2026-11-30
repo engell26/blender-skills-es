@@ -1,0 +1,306 @@
+{
+ "description": "GPU vertex count = unique (vertex_index, corner normal rounded 1e-4, uv rounded 1e-5 or None) over all loops. Configs: a all smooth/no UV; b all flat/no UV; c smooth + Smooth by Angle 30 deg/no UV; d = c + Smart UV Project (66 deg, margin 0.02); e = c + seams exactly on sharp edges + ANGLE_BASED unwrap. Ratios: gpu/blender verts and gpu/tris.",
+ "units": "counts; ratios dimensionless",
+ "rows": [
+  {
+   "mesh": "cube",
+   "config": "a_smooth",
+   "blender_verts": 8,
+   "tris": 12,
+   "gpu_verts": 8,
+   "gpu_over_verts": 1.0,
+   "gpu_over_tris": 0.66667,
+   "has_uv": false
+  },
+  {
+   "mesh": "cube",
+   "config": "b_flat",
+   "blender_verts": 8,
+   "tris": 12,
+   "gpu_verts": 24,
+   "gpu_over_verts": 3.0,
+   "gpu_over_tris": 2.0,
+   "has_uv": false
+  },
+  {
+   "mesh": "cube",
+   "config": "c_smooth_by_angle30",
+   "blender_verts": 8,
+   "tris": 12,
+   "gpu_verts": 24,
+   "gpu_over_verts": 3.0,
+   "gpu_over_tris": 2.0,
+   "has_uv": false
+  },
+  {
+   "mesh": "cube",
+   "config": "d_c_plus_smartuv",
+   "blender_verts": 8,
+   "tris": 12,
+   "gpu_verts": 24,
+   "gpu_over_verts": 3.0,
+   "gpu_over_tris": 2.0,
+   "has_uv": true
+  },
+  {
+   "mesh": "cube",
+   "config": "e_c_plus_seams_on_sharp",
+   "blender_verts": 8,
+   "tris": 12,
+   "gpu_verts": 24,
+   "gpu_over_verts": 3.0,
+   "gpu_over_tris": 2.0,
+   "has_uv": true
+  },
+  {
+   "mesh": "cyl8",
+   "config": "a_smooth",
+   "blender_verts": 16,
+   "tris": 28,
+   "gpu_verts": 16,
+   "gpu_over_verts": 1.0,
+   "gpu_over_tris": 0.57143,
+   "has_uv": false
+  },
+  {
+   "mesh": "cyl8",
+   "config": "b_flat",
+   "blender_verts": 16,
+   "tris": 28,
+   "gpu_verts": 48,
+   "gpu_over_verts": 3.0,
+   "gpu_over_tris": 1.71429,
+   "has_uv": false
+  },
+  {
+   "mesh": "cyl8",
+   "config": "c_smooth_by_angle30",
+   "blender_verts": 16,
+   "tris": 28,
+   "gpu_verts": 48,
+   "gpu_over_verts": 3.0,
+   "gpu_over_tris": 1.71429,
+   "has_uv": false
+  },
+  {
+   "mesh": "cyl8",
+   "config": "d_c_plus_smartuv",
+   "blender_verts": 16,
+   "tris": 28,
+   "gpu_verts": 48,
+   "gpu_over_verts": 3.0,
+   "gpu_over_tris": 1.71429,
+   "has_uv": true
+  },
+  {
+   "mesh": "cyl8",
+   "config": "e_c_plus_seams_on_sharp",
+   "blender_verts": 16,
+   "tris": 28,
+   "gpu_verts": 48,
+   "gpu_over_verts": 3.0,
+   "gpu_over_tris": 1.71429,
+   "has_uv": true
+  },
+  {
+   "mesh": "cyl16",
+   "config": "a_smooth",
+   "blender_verts": 32,
+   "tris": 60,
+   "gpu_verts": 32,
+   "gpu_over_verts": 1.0,
+   "gpu_over_tris": 0.53333,
+   "has_uv": false
+  },
+  {
+   "mesh": "cyl16",
+   "config": "b_flat",
+   "blender_verts": 32,
+   "tris": 60,
+   "gpu_verts": 96,
+   "gpu_over_verts": 3.0,
+   "gpu_over_tris": 1.6,
+   "has_uv": false
+  },
+  {
+   "mesh": "cyl16",
+   "config": "c_smooth_by_angle30",
+   "blender_verts": 32,
+   "tris": 60,
+   "gpu_verts": 64,
+   "gpu_over_verts": 2.0,
+   "gpu_over_tris": 1.06667,
+   "has_uv": false
+  },
+  {
+   "mesh": "cyl16",
+   "config": "d_c_plus_smartuv",
+   "blender_verts": 32,
+   "tris": 60,
+   "gpu_verts": 72,
+   "gpu_over_verts": 2.25,
+   "gpu_over_tris": 1.2,
+   "has_uv": true
+  },
+  {
+   "mesh": "cyl16",
+   "config": "e_c_plus_seams_on_sharp",
+   "blender_verts": 32,
+   "tris": 60,
+   "gpu_verts": 64,
+   "gpu_over_verts": 2.0,
+   "gpu_over_tris": 1.06667,
+   "has_uv": true
+  },
+  {
+   "mesh": "cyl32",
+   "config": "a_smooth",
+   "blender_verts": 64,
+   "tris": 124,
+   "gpu_verts": 64,
+   "gpu_over_verts": 1.0,
+   "gpu_over_tris": 0.51613,
+   "has_uv": false
+  },
+  {
+   "mesh": "cyl32",
+   "config": "b_flat",
+   "blender_verts": 64,
+   "tris": 124,
+   "gpu_verts": 192,
+   "gpu_over_verts": 3.0,
+   "gpu_over_tris": 1.54839,
+   "has_uv": false
+  },
+  {
+   "mesh": "cyl32",
+   "config": "c_smooth_by_angle30",
+   "blender_verts": 64,
+   "tris": 124,
+   "gpu_verts": 128,
+   "gpu_over_verts": 2.0,
+   "gpu_over_tris": 1.03226,
+   "has_uv": false
+  },
+  {
+   "mesh": "cyl32",
+   "config": "d_c_plus_smartuv",
+   "blender_verts": 64,
+   "tris": 124,
+   "gpu_verts": 136,
+   "gpu_over_verts": 2.125,
+   "gpu_over_tris": 1.09677,
+   "has_uv": true
+  },
+  {
+   "mesh": "cyl32",
+   "config": "e_c_plus_seams_on_sharp",
+   "blender_verts": 64,
+   "tris": 124,
+   "gpu_verts": 128,
+   "gpu_over_verts": 2.0,
+   "gpu_over_tris": 1.03226,
+   "has_uv": true
+  },
+  {
+   "mesh": "quad_sphere_3cuts",
+   "config": "a_smooth",
+   "blender_verts": 98,
+   "tris": 192,
+   "gpu_verts": 98,
+   "gpu_over_verts": 1.0,
+   "gpu_over_tris": 0.51042,
+   "has_uv": false
+  },
+  {
+   "mesh": "quad_sphere_3cuts",
+   "config": "b_flat",
+   "blender_verts": 98,
+   "tris": 192,
+   "gpu_verts": 384,
+   "gpu_over_verts": 3.91837,
+   "gpu_over_tris": 2.0,
+   "has_uv": false
+  },
+  {
+   "mesh": "quad_sphere_3cuts",
+   "config": "c_smooth_by_angle30",
+   "blender_verts": 98,
+   "tris": 192,
+   "gpu_verts": 98,
+   "gpu_over_verts": 1.0,
+   "gpu_over_tris": 0.51042,
+   "has_uv": false
+  },
+  {
+   "mesh": "quad_sphere_3cuts",
+   "config": "d_c_plus_smartuv",
+   "blender_verts": 98,
+   "tris": 192,
+   "gpu_verts": 149,
+   "gpu_over_verts": 1.52041,
+   "gpu_over_tris": 0.77604,
+   "has_uv": true
+  },
+  {
+   "mesh": "quad_sphere_3cuts",
+   "config": "e_c_plus_seams_on_sharp",
+   "blender_verts": 98,
+   "tris": 192,
+   "gpu_verts": 384,
+   "gpu_over_verts": 3.91837,
+   "gpu_over_tris": 2.0,
+   "has_uv": true
+  },
+  {
+   "mesh": "prop",
+   "config": "a_smooth",
+   "blender_verts": 32,
+   "tris": 66,
+   "gpu_verts": 32,
+   "gpu_over_verts": 1.0,
+   "gpu_over_tris": 0.48485,
+   "has_uv": false
+  },
+  {
+   "mesh": "prop",
+   "config": "b_flat",
+   "blender_verts": 32,
+   "tris": 66,
+   "gpu_verts": 98,
+   "gpu_over_verts": 3.0625,
+   "gpu_over_tris": 1.48485,
+   "has_uv": false
+  },
+  {
+   "mesh": "prop",
+   "config": "c_smooth_by_angle30",
+   "blender_verts": 32,
+   "tris": 66,
+   "gpu_verts": 98,
+   "gpu_over_verts": 3.0625,
+   "gpu_over_tris": 1.48485,
+   "has_uv": false
+  },
+  {
+   "mesh": "prop",
+   "config": "d_c_plus_smartuv",
+   "blender_verts": 32,
+   "tris": 66,
+   "gpu_verts": 100,
+   "gpu_over_verts": 3.125,
+   "gpu_over_tris": 1.51515,
+   "has_uv": true
+  },
+  {
+   "mesh": "prop",
+   "config": "e_c_plus_seams_on_sharp",
+   "blender_verts": 32,
+   "tris": 66,
+   "gpu_verts": 108,
+   "gpu_over_verts": 3.375,
+   "gpu_over_tris": 1.63636,
+   "has_uv": true
+  }
+ ]
+}

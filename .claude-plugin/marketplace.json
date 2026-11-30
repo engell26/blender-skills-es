@@ -1,0 +1,22 @@
+{
+  "name": "blender-skills-es",
+  "description": "Skills de Blender 5.x medidas en laboratorio: fundamentos de modelado, low poly para juegos y exportación a Roblox",
+  "owner": { "name": "engell26" },
+  "plugins": [
+    {
+      "name": "blender-fundamentos",
+      "source": "./plugins/blender-fundamentos",
+      "description": "Modelado universal: box modeling, topología, subdivisión, forma y proporción, hard surface, higiene de malla y herramientas/modificadores"
+    },
+    {
+      "name": "blender-juegos",
+      "source": "./plugins/blender-juegos",
+      "description": "Low poly para juegos en cualquier motor: malla técnica, presupuesto, estilo y paleta, personajes, conversión de modelos densos, LOD/colisión/bake y rigging"
+    },
+    {
+      "name": "blender-roblox",
+      "source": "./plugins/blender-roblox",
+      "description": "Exportar a Roblox Studio: escala en studs, ejes, límites de MeshPart, texturas, R15 y UGC, verificado en Studio (usa blender-juegos)"
+    }
+  ]
+}

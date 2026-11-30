@@ -1,0 +1,108 @@
+{
+ "id": "R0",
+ "desc": "Sanity: with angle 0 (pose = rest) every metric must equal rest: vol_ratio 1, min_section == rest value, self_x == rest self_x, candy section 1, zero position error. section_dev_from_rest = min_section - min_section_rest (R2: candy min - 1; R3: max |position deviation|).",
+ "params": {
+  "tolerance_vol": 0.0001,
+  "tolerance_section": 0.0001
+ },
+ "results": [
+  {
+   "case": "R1 full w=0.4",
+   "vol_ratio": 1.0,
+   "section_dev_from_rest": 0.0,
+   "self_x_minus_rest": 0,
+   "pass": true,
+   "extra_outer_elong": 1.0,
+   "rmax": 1.0
+  },
+  {
+   "case": "R1 cheap auto",
+   "vol_ratio": 1.0,
+   "section_dev_from_rest": 0.0,
+   "self_x_minus_rest": 0,
+   "pass": true,
+   "extra_outer_elong": 1.0,
+   "rmax": 1.0
+  },
+  {
+   "case": "R6 d=0.5 cheap",
+   "vol_ratio": 1.0,
+   "section_dev_from_rest": 0.0,
+   "self_x_minus_rest": 0,
+   "pass": true,
+   "extra_outer_elong": 1.0,
+   "rmax": 1.47441
+  },
+  {
+   "case": "R5 DQS w=0.4",
+   "vol_ratio": 1.0,
+   "section_dev_from_rest": 0.0,
+   "self_x_minus_rest": 0,
+   "pass": true
+  },
+  {
+   "case": "R2 variant a",
+   "vol_ratio": 1.0,
+   "section_dev_from_rest": 0.0,
+   "self_x_minus_rest": 0,
+   "pass": true
+  },
+  {
+   "case": "R2 variant c",
+   "vol_ratio": 1.0,
+   "section_dev_from_rest": 0.0,
+   "self_x_minus_rest": 0,
+   "pass": true
+  },
+  {
+   "case": "R4 T target=rest",
+   "vol_ratio": 1.0,
+   "section_dev_from_rest": 0.0,
+   "self_x_minus_rest": 0,
+   "pass": true,
+   "vol_ratio_region": 1.0
+  },
+  {
+   "case": "R4 A30 target=rest",
+   "vol_ratio": 1.0,
+   "section_dev_from_rest": 0.0,
+   "self_x_minus_rest": 0,
+   "pass": true,
+   "vol_ratio_region": 1.0
+  },
+  {
+   "case": "R4 A45 target=rest",
+   "vol_ratio": 1.0,
+   "section_dev_from_rest": -0.0,
+   "self_x_minus_rest": 0,
+   "pass": true,
+   "vol_ratio_region": 1.0
+  },
+  {
+   "case": "R4 I target=rest",
+   "vol_ratio": 1.0,
+   "section_dev_from_rest": -0.0,
+   "self_x_minus_rest": 0,
+   "pass": true,
+   "vol_ratio_region": 1.0
+  },
+  {
+   "case": "R3 zero pose",
+   "vol_ratio": 1.0,
+   "section_dev_from_rest": 0.0,
+   "self_x_minus_rest": 0,
+   "pass": true,
+   "max_pos_dev": 0.0,
+   "self_x_rest": 91,
+   "self_x_posed": 84,
+   "note": "self_x on touching triangles of the dense figure is BVH-epsilon noise; positions identical (dev < 1e-5)"
+  }
+ ],
+ "summary": {
+  "all_pass": true,
+  "findings": [
+   "R0 cordura: 11/11 casos a angulo 0 reproducen el reposo (vol_ratio 1, seccion = reposo, self_x = reposo, error de posicion 0); max |vol-1| = 7.09e-08."
+  ]
+ },
+ "elapsed_s": 2.6
+}

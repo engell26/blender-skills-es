@@ -1,0 +1,133 @@
+{
+ "id": "C0",
+ "desc": "Sanity: compare(src, src) must give haus_max~0, IoU=1, normal_dev~0; plus Lab round trip. Also source stats.",
+ "params": {
+  "N_PTS": 20000,
+  "GRID": 256
+ },
+ "results": [
+  {
+   "tris": 63304,
+   "normal_dev_deg": 0.0,
+   "normal_dev_p95_deg": 2e-05,
+   "haus_max": 0.0,
+   "haus_mean": 0.0,
+   "haus_p95": 0.0,
+   "iou_front": 1.0,
+   "iou_side": 1.0,
+   "iou_top": 1.0,
+   "low_closed": true,
+   "vol_ratio": 1.0,
+   "thin_tris": 0.63503,
+   "source": "organic",
+   "elapsed_s": 3.21019
+  },
+  {
+   "tris": 25280,
+   "normal_dev_deg": 1e-05,
+   "normal_dev_p95_deg": 2e-05,
+   "haus_max": 0.0,
+   "haus_mean": 0.0,
+   "haus_p95": 0.0,
+   "iou_front": 1.0,
+   "iou_side": 1.0,
+   "iou_top": 1.0,
+   "low_closed": true,
+   "vol_ratio": 1.0,
+   "thin_tris": 9.91297,
+   "source": "blob",
+   "elapsed_s": 1.06621
+  },
+  {
+   "tris": 28672,
+   "normal_dev_deg": 0.0,
+   "normal_dev_p95_deg": 1e-05,
+   "haus_max": 0.0002,
+   "haus_mean": 0.0,
+   "haus_p95": 1e-05,
+   "iou_front": 1.0,
+   "iou_side": 1.0,
+   "iou_top": 1.0,
+   "low_closed": true,
+   "vol_ratio": 1.0,
+   "thin_tris": 70.98214,
+   "source": "hard",
+   "elapsed_s": 2.38533
+  },
+  {
+   "tris": 42520,
+   "normal_dev_deg": 1e-05,
+   "normal_dev_p95_deg": 5e-05,
+   "haus_max": 1e-05,
+   "haus_mean": 0.0,
+   "haus_p95": 0.0,
+   "iou_front": 1.0,
+   "iou_side": 1.0,
+   "iou_top": 1.0,
+   "low_closed": true,
+   "vol_ratio": 1.0,
+   "thin_tris": 0.22578,
+   "source": "figure",
+   "elapsed_s": 1.10044
+  },
+  {
+   "source": "lab_roundtrip",
+   "max_abs_err": 0.0,
+   "white_Lab": [
+    100.0,
+    -2e-05,
+    1e-05
+   ],
+   "red_Lab": [
+    53.24079,
+    80.09246,
+    67.2032
+   ]
+  }
+ ],
+ "summary": {
+  "sanity_ok": true,
+  "sources": {
+   "organic": {
+    "tris": 63304,
+    "verts": 31658,
+    "closed": true,
+    "nonmanifold_edges": 0,
+    "note": "Suzanne + Subsurf L3 (open: 336 boundary edges); holes_fill",
+    "volume": 2.0474,
+    "bbox_diag": 3.64387
+   },
+   "blob": {
+    "tris": 25280,
+    "verts": 12642,
+    "closed": true,
+    "nonmanifold_edges": 0,
+    "note": "UV sphere 160x80 (128x64 gives only ~16k tris, below 20k) + fractal noise, amp 15% of R, fixed offset",
+    "volume": 4.17721,
+    "bbox_diag": 3.65898
+   },
+   "hard": {
+    "tris": 28672,
+    "verts": 14336,
+    "closed": true,
+    "nonmanifold_edges": 0,
+    "note": "cube 2x1x1, Bevel 0.08 x3seg, Boolean diff cyl32 (through Y), Boolean union cyl32 boss (+Z), triangulated (448 tris) then flat-subdivided cuts=7 for density",
+    "volume": 1.99088,
+    "bbox_diag": 2.69258
+   },
+   "figure": {
+    "tris": 42520,
+    "verts": 21276,
+    "closed": true,
+    "nonmanifold_edges": 0,
+    "note": "6 ellipsoid+head+neck metaballs (torso, head, neck, 2 arms, 2 legs; arm/leg = 2 elements) -> mesh, voxel remesh to ~30k tris",
+    "volume": 0.0136,
+    "bbox_diag": 1.90972
+   }
+  },
+  "findings": [
+   "Sanity compare(src,src): haus_max <= 0.0002 % D, IoU(front/side/top) = 1, normal_dev <= 1.1e-05 deg on all 4 sources (OK)."
+  ]
+ },
+ "elapsed_s": 10.1
+}

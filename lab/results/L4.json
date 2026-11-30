@@ -1,0 +1,222 @@
+{
+ "description": "Max/mean angle between evaluated corner normals and the true polygon normal. Cube: all faces (flat_*). Cylinders: caps (|nz|>0.99) and sides (|nz|<0.01). Configs: a all smooth; b Smooth by Angle 30 deg; c = b + WeightedNormal (FACE_AREA, keep_sharp) evaluated; d flat. For sides: expected_half_angle_deg = 180/N (max deviation of a purely side-smoothed face), neighbor_side_angle_deg measured between adjacent side polygon normals (= 360/N), flat_step_deg = shading step between adjacent faces when flat, flat_lambert_step_max = worst-case Lambert intensity jump 2*sin(pi/N).",
+ "units": "degrees; flat_lambert_step_max dimensionless (0..1 intensity)",
+ "rows": [
+  {
+   "shape": "cube",
+   "config": "a_smooth",
+   "flat_max_dev_deg": 54.73561,
+   "flat_mean_dev_deg": 54.73561
+  },
+  {
+   "shape": "cube",
+   "config": "b_smooth_by_angle30",
+   "flat_max_dev_deg": 0.0,
+   "flat_mean_dev_deg": 0.0
+  },
+  {
+   "shape": "cube",
+   "config": "c_sba30_plus_weighted_normal",
+   "flat_max_dev_deg": 0.0,
+   "flat_mean_dev_deg": 0.0
+  },
+  {
+   "shape": "cube",
+   "config": "d_flat",
+   "flat_max_dev_deg": 0.0,
+   "flat_mean_dev_deg": 0.0
+  },
+  {
+   "shape": "cyl6",
+   "config": "a_smooth",
+   "cap_max_dev_deg": 52.41068,
+   "cap_mean_dev_deg": 52.41068,
+   "side_max_dev_deg": 46.66668,
+   "side_mean_dev_deg": 46.66668,
+   "expected_half_angle_deg": 30.0,
+   "neighbor_side_angle_deg": 60.0,
+   "flat_step_deg": 60.0,
+   "flat_lambert_step_max": 1.0
+  },
+  {
+   "shape": "cyl6",
+   "config": "b_smooth_by_angle30",
+   "cap_max_dev_deg": 0.0,
+   "cap_mean_dev_deg": 0.0,
+   "side_max_dev_deg": 0.0,
+   "side_mean_dev_deg": 0.0,
+   "expected_half_angle_deg": 30.0,
+   "neighbor_side_angle_deg": 60.0,
+   "flat_step_deg": 60.0,
+   "flat_lambert_step_max": 1.0
+  },
+  {
+   "shape": "cyl6",
+   "config": "c_sba30_plus_weighted_normal",
+   "cap_max_dev_deg": 0.0,
+   "cap_mean_dev_deg": 0.0,
+   "side_max_dev_deg": 0.0,
+   "side_mean_dev_deg": 0.0,
+   "expected_half_angle_deg": 30.0,
+   "neighbor_side_angle_deg": 60.0,
+   "flat_step_deg": 60.0,
+   "flat_lambert_step_max": 1.0
+  },
+  {
+   "shape": "cyl6",
+   "config": "d_flat",
+   "cap_max_dev_deg": 0.0,
+   "cap_mean_dev_deg": 0.0,
+   "side_max_dev_deg": 0.0,
+   "side_mean_dev_deg": 0.0,
+   "expected_half_angle_deg": 30.0,
+   "neighbor_side_angle_deg": 60.0,
+   "flat_step_deg": 60.0,
+   "flat_lambert_step_max": 1.0
+  },
+  {
+   "shape": "cyl8",
+   "config": "a_smooth",
+   "cap_max_dev_deg": 50.93105,
+   "cap_mean_dev_deg": 50.93105,
+   "side_max_dev_deg": 44.16889,
+   "side_mean_dev_deg": 44.16889,
+   "expected_half_angle_deg": 22.5,
+   "neighbor_side_angle_deg": 45.0,
+   "flat_step_deg": 45.0,
+   "flat_lambert_step_max": 0.76537
+  },
+  {
+   "shape": "cyl8",
+   "config": "b_smooth_by_angle30",
+   "cap_max_dev_deg": 0.0,
+   "cap_mean_dev_deg": 0.0,
+   "side_max_dev_deg": 0.0,
+   "side_mean_dev_deg": 0.0,
+   "expected_half_angle_deg": 22.5,
+   "neighbor_side_angle_deg": 45.0,
+   "flat_step_deg": 45.0,
+   "flat_lambert_step_max": 0.76537
+  },
+  {
+   "shape": "cyl8",
+   "config": "c_sba30_plus_weighted_normal",
+   "cap_max_dev_deg": 0.0,
+   "cap_mean_dev_deg": 0.0,
+   "side_max_dev_deg": 0.0,
+   "side_mean_dev_deg": 0.0,
+   "expected_half_angle_deg": 22.5,
+   "neighbor_side_angle_deg": 45.0,
+   "flat_step_deg": 45.0,
+   "flat_lambert_step_max": 0.76537
+  },
+  {
+   "shape": "cyl8",
+   "config": "d_flat",
+   "cap_max_dev_deg": 0.0,
+   "cap_mean_dev_deg": 0.0,
+   "side_max_dev_deg": 0.0,
+   "side_mean_dev_deg": 0.0,
+   "expected_half_angle_deg": 22.5,
+   "neighbor_side_angle_deg": 45.0,
+   "flat_step_deg": 45.0,
+   "flat_lambert_step_max": 0.76537
+  },
+  {
+   "shape": "cyl12",
+   "config": "a_smooth",
+   "cap_max_dev_deg": 49.21468,
+   "cap_mean_dev_deg": 49.21468,
+   "side_max_dev_deg": 42.99924,
+   "side_mean_dev_deg": 42.99924,
+   "expected_half_angle_deg": 15.0,
+   "neighbor_side_angle_deg": 30.0,
+   "flat_step_deg": 30.0,
+   "flat_lambert_step_max": 0.51764
+  },
+  {
+   "shape": "cyl12",
+   "config": "b_smooth_by_angle30",
+   "cap_max_dev_deg": 0.0,
+   "cap_mean_dev_deg": 0.0,
+   "side_max_dev_deg": 15.0,
+   "side_mean_dev_deg": 10.0,
+   "expected_half_angle_deg": 15.0,
+   "neighbor_side_angle_deg": 30.0,
+   "flat_step_deg": 30.0,
+   "flat_lambert_step_max": 0.51764
+  },
+  {
+   "shape": "cyl12",
+   "config": "c_sba30_plus_weighted_normal",
+   "cap_max_dev_deg": 0.0,
+   "cap_mean_dev_deg": 0.0,
+   "side_max_dev_deg": 15.0,
+   "side_mean_dev_deg": 10.0,
+   "expected_half_angle_deg": 15.0,
+   "neighbor_side_angle_deg": 30.0,
+   "flat_step_deg": 30.0,
+   "flat_lambert_step_max": 0.51764
+  },
+  {
+   "shape": "cyl12",
+   "config": "d_flat",
+   "cap_max_dev_deg": 0.0,
+   "cap_mean_dev_deg": 0.0,
+   "side_max_dev_deg": 0.0,
+   "side_mean_dev_deg": 0.0,
+   "expected_half_angle_deg": 15.0,
+   "neighbor_side_angle_deg": 30.0,
+   "flat_step_deg": 30.0,
+   "flat_lambert_step_max": 0.51764
+  },
+  {
+   "shape": "cyl16",
+   "config": "a_smooth",
+   "cap_max_dev_deg": 48.26217,
+   "cap_mean_dev_deg": 48.26217,
+   "side_max_dev_deg": 42.95738,
+   "side_mean_dev_deg": 42.95738,
+   "expected_half_angle_deg": 11.25,
+   "neighbor_side_angle_deg": 22.5,
+   "flat_step_deg": 22.5,
+   "flat_lambert_step_max": 0.39018
+  },
+  {
+   "shape": "cyl16",
+   "config": "b_smooth_by_angle30",
+   "cap_max_dev_deg": 0.0,
+   "cap_mean_dev_deg": 0.0,
+   "side_max_dev_deg": 11.25,
+   "side_mean_dev_deg": 11.25,
+   "expected_half_angle_deg": 11.25,
+   "neighbor_side_angle_deg": 22.5,
+   "flat_step_deg": 22.5,
+   "flat_lambert_step_max": 0.39018
+  },
+  {
+   "shape": "cyl16",
+   "config": "c_sba30_plus_weighted_normal",
+   "cap_max_dev_deg": 0.0,
+   "cap_mean_dev_deg": 0.0,
+   "side_max_dev_deg": 11.25,
+   "side_mean_dev_deg": 11.25,
+   "expected_half_angle_deg": 11.25,
+   "neighbor_side_angle_deg": 22.5,
+   "flat_step_deg": 22.5,
+   "flat_lambert_step_max": 0.39018
+  },
+  {
+   "shape": "cyl16",
+   "config": "d_flat",
+   "cap_max_dev_deg": 0.0,
+   "cap_mean_dev_deg": 0.0,
+   "side_max_dev_deg": 0.0,
+   "side_mean_dev_deg": 0.0,
+   "expected_half_angle_deg": 11.25,
+   "neighbor_side_angle_deg": 22.5,
+   "flat_step_deg": 22.5,
+   "flat_lambert_step_max": 0.39018
+  }
+ ]
+}

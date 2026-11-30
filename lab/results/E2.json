@@ -1,0 +1,150 @@
+{
+ "description": "Support loop at distance d (fraction of half-size 1) from the edge on a 3x3x3 cube: delta = distance from sharp edge point (1,1,0) to evaluated surface along the diagonal; r_eff = delta/(sqrt2-1); face_center_x = x of evaluated vertex nearest (1,0,0) (ideal 1).",
+ "units": "meters (cube half-size 1 m); r_eff_over_d dimensionless",
+ "rows": [
+  {
+   "d": 0.33333,
+   "note": "even spacing, no support",
+   "level": 3,
+   "delta": 0.07857,
+   "r_eff": 0.18968,
+   "r_eff_over_d": 0.56903,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.33333,
+   "note": "even spacing, no support",
+   "level": 6,
+   "delta": 0.07857,
+   "r_eff": 0.18968,
+   "r_eff_over_d": 0.56903,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.5,
+   "note": "",
+   "level": 3,
+   "delta": 0.11785,
+   "r_eff": 0.28452,
+   "r_eff_over_d": 0.56904,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.5,
+   "note": "",
+   "level": 6,
+   "delta": 0.11785,
+   "r_eff": 0.28452,
+   "r_eff_over_d": 0.56903,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.3,
+   "note": "",
+   "level": 3,
+   "delta": 0.07071,
+   "r_eff": 0.17071,
+   "r_eff_over_d": 0.56903,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.3,
+   "note": "",
+   "level": 6,
+   "delta": 0.07071,
+   "r_eff": 0.17071,
+   "r_eff_over_d": 0.56903,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.2,
+   "note": "",
+   "level": 3,
+   "delta": 0.04714,
+   "r_eff": 0.11381,
+   "r_eff_over_d": 0.56903,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.2,
+   "note": "",
+   "level": 6,
+   "delta": 0.04714,
+   "r_eff": 0.11381,
+   "r_eff_over_d": 0.56903,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.1,
+   "note": "",
+   "level": 3,
+   "delta": 0.02357,
+   "r_eff": 0.0569,
+   "r_eff_over_d": 0.56903,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.1,
+   "note": "",
+   "level": 6,
+   "delta": 0.02357,
+   "r_eff": 0.0569,
+   "r_eff_over_d": 0.56903,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.05,
+   "note": "",
+   "level": 3,
+   "delta": 0.01178,
+   "r_eff": 0.02845,
+   "r_eff_over_d": 0.56903,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.05,
+   "note": "",
+   "level": 6,
+   "delta": 0.01178,
+   "r_eff": 0.02845,
+   "r_eff_over_d": 0.56903,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.02,
+   "note": "",
+   "level": 3,
+   "delta": 0.00471,
+   "r_eff": 0.01138,
+   "r_eff_over_d": 0.56902,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.02,
+   "note": "",
+   "level": 6,
+   "delta": 0.00471,
+   "r_eff": 0.01138,
+   "r_eff_over_d": 0.56902,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.01,
+   "note": "",
+   "level": 3,
+   "delta": 0.00236,
+   "r_eff": 0.00569,
+   "r_eff_over_d": 0.569,
+   "face_center_x": 1.0
+  },
+  {
+   "d": 0.01,
+   "note": "",
+   "level": 6,
+   "delta": 0.00236,
+   "r_eff": 0.00569,
+   "r_eff_over_d": 0.56899,
+   "face_center_x": 1.0
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "blender-roblox",
+  "version": "0.1.0",
+  "description": "Exportar de Blender a Roblox Studio con escala, ejes, límites y R15 verificados en Studio",
+  "author": { "name": "engell26" },
+  "repository": "https://github.com/engell26/blender-skills-es",
+  "license": "MIT",
+  "keywords": ["blender", "roblox", "fbx", "r15", "ugc"]
+}

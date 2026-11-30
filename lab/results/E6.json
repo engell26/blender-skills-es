@@ -1,0 +1,46 @@
+{
+ "description": "Cylinder N=16 (r=1, height 2) with a support ring 0.1 below the top rim; four top-cap topologies at Subsurf level 3. Region = evaluated verts with z>0.9 and r<0.8: flatness = max|z - mean z|, normal deviation from +Z, dimple = z(center vertex) - mean z.",
+ "units": "meters (flatness, dimple); degrees (normal deviation)",
+ "rows": [
+  {
+   "variant": "ngon",
+   "note": "single n-gon",
+   "verts_in_region": 321,
+   "z_cap_mean": 0.98332,
+   "flatness_max_abs_dz": 0.01324,
+   "max_normal_dev_deg": 7.56003,
+   "center_dimple_dz": 0.01324,
+   "center_r": 0.0
+  },
+  {
+   "variant": "fan",
+   "note": "triangle fan (poke)",
+   "verts_in_region": 625,
+   "z_cap_mean": 0.99613,
+   "flatness_max_abs_dz": 0.00729,
+   "max_normal_dev_deg": 4.88483,
+   "center_dimple_dz": 0.00387,
+   "center_r": 0.0
+  },
+  {
+   "variant": "grid",
+   "note": "inset x0.5 + hand-built all-quad cap: 4x4 quad patch (16 quads) inside the 16-loop; grid_fill unusable",
+   "verts_in_region": 1729,
+   "z_cap_mean": 0.99946,
+   "flatness_max_abs_dz": 0.00353,
+   "max_normal_dev_deg": 3.25209,
+   "center_dimple_dz": 0.00054,
+   "center_r": 0.0
+  },
+  {
+   "variant": "ring_center_ngon",
+   "note": "inset x0.5: 16 quad ring + center 16-gon (NOT all-quad)",
+   "verts_in_region": 961,
+   "z_cap_mean": 0.99902,
+   "flatness_max_abs_dz": 0.00309,
+   "max_normal_dev_deg": 2.9467,
+   "center_dimple_dz": 0.00098,
+   "center_r": 0.0
+  }
+ ]
+}
