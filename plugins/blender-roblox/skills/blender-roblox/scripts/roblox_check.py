@@ -3,8 +3,12 @@
 Usage:
   blender -b f.blend -P roblox_check.py -- --obj A B ... [--ugc] [--avatar]
   blender -b f.blend -P roblox_check.py -- --all [--ugc] [--avatar]
+  blender -b f.blend -P roblox_check.py -- --obj Head_Geo UpperTorso_Geo ... --avatar [--allow-joint-rings]
   blender -b --factory-startup -P roblox_check.py -- --demo
 Every verdict line is "[R<n>] ERROR|WARN|INFO <object>: text"; R<n> is the rule number in SKILL.md.
+--allow-joint-rings (automatic for objects called *_Geo with an Armature modifier): a boundary edge is a joint ring when both its vertices
+coincide (<= 1e-4 x character height) with boundary vertices of ANOTHER piece of the same armature (a split character leaves them open,
+game-rigging rule 9): reported as INFO [R14]; boundary edges without a partner stay as the R14 WARN.
 GPU verts = unique (vertex, corner normal 1e-4, UV per layer 1e-5, corner colour) -- lab L1 definition.
 Python: import roblox_check; roblox_check.run(obj=["Prop"], ugc=False, avatar=False)
 """
@@ -35,6 +39,76 @@ AVATAR_TOTAL = 10_742
 R15_GEO = ["UpperTorso", "LowerTorso", "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightUpperArm",
            "RightLowerArm", "RightHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg",
            "RightLowerLeg", "RightFoot", "Head"]
+
+
+# ---------------------------------------------------------------- joint rings (intentional open rings of a split character)
+JOINT_TOL_REL = 1e-4     # of the character height (game-rigging rule 9)
+
+
+def _armature_of(ob):
+    for m in ob.modifiers:
+        if m.type == "ARMATURE" and m.object is not None:
+            return m.object
+    return None
+
+
+def _boundary_world(ob, evaluated=False):
+    """(world coords (n,3) of the vertices, boundary edges (k,2) = edges with exactly 1 face) of a mesh object."""
+    import numpy as np
+    eo = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()) if evaluated else ob
+    me = eo.to_mesh() if evaluated else ob.data
+    try:
+        n, ne = len(me.vertices), len(me.edges)
+        co = np.empty(n * 3)
+        me.vertices.foreach_get("co", co)
+        ed = np.empty(ne * 2, dtype=np.int64)
+        me.edges.foreach_get("vertices", ed)
+        lo = np.empty(len(me.loops), dtype=np.int64)
+        me.loops.foreach_get("edge_index", lo)
+    finally:
+        if evaluated:
+            eo.to_mesh_clear()
+    M = np.array(ob.matrix_world)
+    return co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3], ed.reshape(-1, 2)[np.bincount(lo, minlength=ne) == 1]
+
+
+def joint_ring_edges(ob, evaluated=False, force=False):
+    """Boundary edges of `ob` that are intentional joint rings: both vertices coincide (<= 1e-4 x character height) with boundary
+    vertices of ANOTHER piece of the same armature. Active when `force` (--allow-joint-rings) or when the object is called *_Geo and
+    has an Armature modifier. -> None when inactive, else {"joint": n, "unpaired": n, "partners": [piece names]}."""
+    import numpy as np
+    from mathutils import kdtree
+    arm = _armature_of(ob)
+    if not force and not (ob.name.endswith("_Geo") and arm is not None):
+        return None
+    V, be = _boundary_world(ob, evaluated)
+    others = [o for o in bpy.data.objects if o is not ob and o.type == "MESH" and arm is not None and _armature_of(o) is arm]
+    pts, names, allz = [], [], [V[:, 2]]
+    for o in others:
+        Vo, bo = _boundary_world(o, evaluated)
+        allz.append(Vo[:, 2])
+        if len(bo):
+            bv = np.unique(bo.ravel())
+            pts.append(Vo[bv])
+            names += [o.name] * len(bv)
+    if len(be) == 0:
+        return {"joint": 0, "unpaired": 0, "partners": []}
+    H = float(max(z.max() for z in allz) - min(z.min() for z in allz))
+    tol = JOINT_TOL_REL * H
+    if not pts:
+        return {"joint": 0, "unpaired": int(len(be)), "partners": []}
+    P = np.concatenate(pts)
+    kd = kdtree.KDTree(len(P))
+    for i, p in enumerate(P):
+        kd.insert(p.tolist(), i)
+    kd.balance()
+    hit = {}
+    for v in np.unique(be.ravel()):
+        _, j, d = kd.find(V[v].tolist())
+        hit[int(v)] = names[j] if d <= tol else None
+    joint = [(a, b) for a, b in be.tolist() if hit[a] and hit[b]]
+    return {"joint": len(joint), "unpaired": int(len(be) - len(joint)),
+            "partners": sorted({hit[a] for a, b in joint} | {hit[b] for a, b in joint})}
 
 
 def _arr(coll, attr, n, width, dtype="float32"):
@@ -129,8 +203,12 @@ def skin_info(ob):
     return {"max_influences": maxn, "verts_on_root": root_v, "armature": arm.object.name if arm.object else None}
 
 
-def audit_obj(ob, ugc=False):
+def audit_obj(ob, ugc=False, joint_rings=False):
     st = eval_stats(ob)
+    jr = joint_ring_edges(ob, evaluated=True, force=joint_rings) if st["boundary_edges"] else None
+    if jr:
+        st["joint_ring_edges"] = jr["joint"]
+        st["boundary_edges"] -= jr["joint"]
     v = []
 
     def add(rule, level, text):
@@ -170,6 +248,9 @@ def audit_obj(ob, ugc=False):
         add(14, "ERROR", f"{st['uv_out']} corners with UV outside 0..1 (tol {UV_TOL:g})")
     if st["ngons"]:
         add(14, "ERROR", f"{st['ngons']} n-gons (>4 sides): triangulate or use use_triangles=True in the export")
+    if jr and jr["joint"]:
+        add(14, "INFO", f"{jr['joint']} boundary edges are joint rings left open on purpose (they coincide with {jr['partners']}): "
+                        "correct in a split character (game-rigging rule 9)")
     if st["boundary_edges"] or st["nonmanifold_edges"]:
         add(14, "WARN", f"not watertight: {st['boundary_edges']} boundary and {st['nonmanifold_edges']} non-manifold edges")
     vol = st["signed_volume"]
@@ -255,8 +336,8 @@ def scene_totals():
     return {"tris": tris, "material_slots": draw, "verdict": v}
 
 
-def check(objs, ugc=False, avatar=False):
-    res = [audit_obj(o, ugc) for o in objs]
+def check(objs, ugc=False, avatar=False, joint_rings=False):
+    res = [audit_obj(o, ugc, joint_rings) for o in objs]
     verdict = []
     seen = {}
     for r in res:
@@ -427,7 +508,7 @@ def _trim(res):
             "verdict": res["verdict"]}
 
 
-def run(obj=None, all=False, ugc=False, avatar=False, demo=False, **_):
+def run(obj=None, all=False, ugc=False, avatar=False, demo=False, allow_joint_rings=False, **_):
     if demo:
         clean, adv, av = _demo_clean(), _demo_adversarial(), _demo_avatar()
         rules = sorted({int(x[2:x.index("]")]) for x in adv["verdict"] + av["verdict"]})
@@ -438,7 +519,7 @@ def run(obj=None, all=False, ugc=False, avatar=False, demo=False, **_):
         objs = [o for o in bpy.context.scene.objects if o.type == "MESH" and o.visible_get()]
     else:
         objs = bx.objects([obj] if isinstance(obj, str) else obj)
-    return check(objs, ugc, avatar)
+    return check(objs, ugc, avatar, allow_joint_rings)
 
 
 if __name__ == "__main__":
@@ -447,5 +528,7 @@ if __name__ == "__main__":
     p.add_argument("--all", action="store_true")
     p.add_argument("--ugc", action="store_true")
     p.add_argument("--avatar", action="store_true")
+    p.add_argument("--allow-joint-rings", action="store_true", dest="allow_joint_rings",
+                   help="boundary edges coinciding with boundary vertices of another piece of the same armature are intentional joints (INFO)")
     p.add_argument("--demo", action="store_true")
     bx.cli(run, p)

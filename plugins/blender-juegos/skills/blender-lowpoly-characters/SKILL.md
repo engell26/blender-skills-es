@@ -1,6 +1,6 @@
 ---
 name: blender-lowpoly-characters
-description: Personajes low poly para juegos en Blender — presupuesto por tier (PS1, móvil, estilizado, Roblox R15), lados de brazos y piernas, bucles de codo, rodilla, hombro y cadera para deformar con pocos polígonos (medido con una prueba de poses), manos (manopla, 3 o 5 dedos) y su coste, cara en geometría o en textura, reparto de triángulos por parte, silueta e influencias por vértice. Úsala al modelar o auditar un personaje de juego, al decidir cuántos bucles lleva una articulación o al correr un test de poses. Incluye scripts headless.
+description: Personajes low poly para juegos en Blender — presupuesto por tier (PS1, móvil, estilizado, Roblox R15), lados de brazos y piernas, bucles de codo, rodilla, hombro y cadera para deformar con pocos polígonos (medido con una prueba de poses), manos (manopla, 3 o 5 dedos) y su coste, cara en geometría o en textura, estilo (expresión, brazos no tubulares, pelo en cuñas), reparto de triángulos por parte, silueta e influencias por vértice. Úsala al modelar o auditar un personaje de juego, al decidir cuántos bucles lleva una articulación o al correr un test de poses. Incluye scripts headless.
 license: MIT
 compatibility: Blender 5.2+ (probado en 5.3). Scripts headless con bmesh/bpy.
 metadata:
@@ -71,10 +71,43 @@ metadata:
 
 9. **≤ 4 influencias por vértice y 0 pesos en el hueso Root.** Porque Roblox lo exige y el Unity móvil usa 4 por defecto. Pon los bucles de articulación exactamente sobre el pivote del hueso (el bucle central o la pareja centrada en él). `[fuente: Roblox modeling specifications]` `[consenso]` (Unity)
 
+Para el rig completo (esqueleto R15, pose de reposo, pesos rígidos, partir en piezas sin grietas) usa `blender-game-rigging`.
+
+## 6. Estilo: cara, brazos y pelo
+
+Las reglas 10–12 salen de rehacer un oso luchador R15 de v1 a v2, midiendo antes y después. La investigación casi no encontró números publicados (`research/personajes-estilizados/`). Son una sola prueba: tómalas como punto de partida, no como ley.
+
+10. **La expresión va en geometría y en 4 piezas: visera de cejas, ojos hundidos, bloque de hocico y boca.**
+    - Cejas en cuña gruesa, inclinadas hacia el centro y metidas en la frente, cuya cara inferior hace de visera sobre los ojos.
+    - Ojos pequeños, facetados (blanco + iris) e inclinados.
+    - Hocico como un bloque con el plano frontal plano, separado de las mejillas por un cambio de plano visible.
+    - Si hay gruñido, dientes en geometría (8 superiores con colmillos en la prueba).
+    - Coste: cabeza completa con casco, orejas y 4 mechones por mejilla en 1.332 tris (tope R15: 4.000).
+    - Para una cara que se anima en Roblox, la cabeza dinámica pide 17 poses FACS y la boca en el segundo bucle desde la apertura `[fuente: Roblox dynamic heads]`.
+    - `[derivado: prueba oso v1→v2]` `[consenso]`
+11. **Brazos y piernas no son tubos: sección ovalada con aspecto ≥ 1,3, masa donde el estilo la pone y estrechamiento en las uniones.**
+    - En la v1, con sección casi circular (aspecto 1,04), los brazos se leían como tubos. En la v2 el aspecto subió a 1,45: antebrazo 1,45× más grueso que el brazo (estilo "brawler"), muñeca a 0,84 del antebrazo y deltoides marcado.
+    - Mide el aspecto (ancho / fondo) en el centro del segmento.
+    - Los bucles de articulación de la regla 3 se mantienen; el óvalo va entre ellos.
+    - `[derivado: prueba oso v1→v2]`
+12. **El pelo va en pocas cuñas grandes que siguen el flujo, no en muchos picos pequeños.**
+    - Cuñas de 4–5 caras que caen hacia abajo y atrás.
+    - Collar de 10–14 picos en zigzag en el cuello.
+    - Mechones en las zonas que rompen la silueta: mejillas, codo, antebrazo, nuca y tobillos.
+    - Los mechones pequeños se leen como púas `[fuente: DevForum (débil)]`.
+    - Las alpha cards y los shells no sirven en Roblox (un material opaco por pieza, ≤ 20k tris).
+    - Prueba: la v2 entera, con pelo, quedó en 4.822 tris.
+    - `[derivado: prueba oso v1→v2]`
+
+Color sin ruido y estructura de valores: `blender-lowpoly-style` reglas 9 y 10.
+
 ## Síntoma → causa → arreglo
 
 | Síntoma | Causa | Arreglo |
 |---|---|---|
+| Brazos o piernas parecen tubos | Sección circular (aspecto ~1) | Sección ovalada ≥ 1,3, masa y estrechamiento en las uniones (11) |
+| Cara sin expresión | Rasgos pintados o planos | Visera de cejas, ojos hundidos, bloque de hocico y boca en geometría (10) |
+| El pelo parece púas | Muchos picos pequeños | Pocas cuñas grandes que siguen el flujo (12) |
 | Codo o rodilla se pellizca por dentro al doblar | 1 o 3 bucles: la sección colapsa (0.27 r) | 2 bucles a ±0.4 r del pivote (3) |
 | Codo pierde volumen (< 0.9) | Sin bucle cerca del pivote | Añade la pareja de bucles (3) |
 | Vértices del hombro entran en el torso a 180° | 1 hueso por vértice, sin bucles extra | 1–2 bucles y reparte pesos con la clavícula (4) |

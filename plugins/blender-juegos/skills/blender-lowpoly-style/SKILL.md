@@ -1,6 +1,6 @@
 ---
 name: blender-lowpoly-style
-description: Estilo low poly para juegos en Blender — facetado (flat) frente a suave y su coste en vértices GPU, color por atlas de paleta (celdas, mips, un material), vertex color, look PS1/retro (texturas 64–256, nearest, sin mips, warping afín), lenguaje de formas legible y kits modulares (rejilla, múltiplos, pivote, juntas, métricas de jugabilidad en metros y en studs de Roblox, trim sheets, densidad de texel). Úsala al elegir el estilo de un asset, colorear sin texturas por objeto, montar un kit de entorno o auditarlo. Incluye scripts headless.
+description: Estilo low poly para juegos en Blender — facetado (flat) frente a suave y su coste en vértices GPU, color por atlas de paleta (celdas, mips, un material), vertex color, look PS1/retro (texturas 64–256, nearest, sin mips, warping afín), lenguaje de formas legible y kits modulares (rejilla, múltiplos, pivote, juntas, métricas de jugabilidad en metros y en studs de Roblox, trim sheets, densidad de texel). Incluye ruido de color y estructura de valores en personajes. Úsala al elegir el estilo de un asset, colorear sin texturas por objeto, montar un kit de entorno o auditarlo. Incluye scripts headless.
 license: MIT
 compatibility: Blender 5.2+ (probado en 5.3). Scripts headless con bmesh/bpy.
 metadata:
@@ -66,10 +66,29 @@ metadata:
    - **Roblox** a 1 stud = 0.28 m `[derivado]`: puerta de 2.1 m ≈ 7.5 studs; jugador 5–6.5 studs. Los personajes de Roblox son más achaparrados que un humano: usa las alturas R15 (clásico 4.75–5, Rthro 5.75–6.5) y no el equivalente real. `[fuente: Roblox rigid-accessories, avatar-settings]` Puertas de la comunidad (no oficial): 7.5–8 × 5–6, o 10 × 5 con Rthro.
 8. **Trim sheets: fija primero las alturas de las tiras y dimensiona biseles y molduras a ellas, a la densidad del kit.** No hay fuente con alturas concretas (64/128/256 px): es un hueco. Las trims en superficies curvas grandes dejan costuras visibles. `[fuente: Morphic (snippet); Patreon (snippet); gamedev.net (snippet)]`
 
+## 6. Color en personajes y props
+
+9. **Sin ruido de color: ≤ 1 % de las caras en manchas de 1–3 caras, salvo los detalles a propósito (ojos, nariz, cicatrices).**
+   - Las manchas sueltas de otro tono se leen como suciedad a distancia de juego.
+   - Fúndelas con el color vecino. Las islas pequeñas (≤ 8 caras) van de un solo tono.
+   - Medido en un personaje: la v1 tenía 1,04 % de caras aisladas y 3,96 % en manchas de ≤ 3 y se veía "ruidosa"; la v2, con 0 % y 0 %, se ve limpia.
+   - Mídelo con `color_noise.py`.
+   - `[derivado: prueba oso v1→v2]`
+10. **Tres masas de valor claramente distintas y dos tonos por material base.**
+    - Valores: claro, medio y oscuro, separados por ≥ 15 de L* y con ≥ 10 % del área cada uno. En el oso: pelo blanco, chaleco azul y shorts azul marino.
+    - Cada color base lleva un segundo tono ~15 % más oscuro en las caras que miran hacia abajo y en las zonas metidas (oclusión falsa). Esto da volumen con paleta plana.
+    - La paleta total queda en ~24 celdas.
+    - Los artistas citan 3–4 colores principales con al menos un neutro `[fuente: Natacha Nielsen / ImagineFX (snippet)]`.
+    - Comprueba en escala de grises que las 3 masas se separan.
+    - `color_noise.py` reporta los grupos de valor.
+    - `[derivado: prueba oso v1→v2]` `[consenso]`
+
 ## Síntoma → causa → arreglo
 
 | Síntoma | Causa | Arreglo |
 |---|---|---|
+| El modelo se ve sucio o ruidoso | Manchas de 1–3 caras de otro tono | Fúndelas con el vecino; ≤ 1 % de caras en manchas pequeñas (9) |
+| Se ve plano aunque el color sea correcto | Una sola masa de valor o un tono por material | 3 masas de valor y un tono −15 % abajo (10) |
 | El color sangra a distancia con la paleta | Celda < 2^k para el mip que se usa | Celdas ≥ 8 px o mips apagados (2) |
 | Colores mezclados aun con Closest | glTF exporta NEAREST_MIPMAP_NEAREST | Misma solución: celda ≥ 8 px (2) |
 | Vértices GPU ×3 | Flat shading en todo | Smooth by Angle 30° o suave si el estilo lo permite (1) |
@@ -96,3 +115,5 @@ blender -b --factory-startup -P S/kit_check.py -- --demo [clean|adversarial]
 
 - `palette_atlas.py` **modifica las mallas**: sustituye todos los UV por un mapa `Palette` y todos los materiales por uno. Trabaja sobre una copia del .blend. Sin `--out` el atlas solo vive en memoria; `--save` empaqueta la imagen y guarda el .blend en su sitio (sin ruta, solo avisa).
 - `kit_check.py` mide la malla evaluada en espacio mundo. Un muro de 0.1–0.2 m en un eje se acepta como espesor (INFO). Con `--studs` la tolerancia de 1 mm pasa a 0.001/0.28 studs. Las caras opuestas en contacto son INFO (piezas contiguas); solo la misma normal es ERROR.
+- `color_noise.py`: ruido y grupos de valor (reglas 9 y 10). Los grupos son bandas de 15 L*, contando desde el color más claro de cada grupo. Excluye los detalles a propósito por su hex.
+  `blender -b f.blend -P S/color_noise.py -- --obj A_Geo B_Geo ... [--exclude F7F8FA 1D1F25] [--island-max 3]` · `--demo clean|noisy`

@@ -18,7 +18,7 @@ The character faces -Y in Blender, so Left = +X.
   GUESS (humanoid in A/T/I; z as fraction of the height H above z_min): ankle 0.05, knee 0.28, hip 0.52, waist 0.60, shoulder 0.81, neck 0.855;
   hips at x=+-0.06 H, shoulders at +-0.12 H; arm segments 0.19/0.16/0.08 H; arm angle below the horizontal = acos((W/2 - 0.12 H)/(0.43 H)) with W
   the bbox width (T when the arms span the bbox, I when W is the body width); toe 0.09 H forward. Always INFO [regla 4]: review the pivots.
-  Root = (cx, cy, z_min of the character) (on the floor); HumanoidRootNode = head of LowerTorso. Whether Studio wants Root somewhere else
+  Root = (cx, cy, 0) when the character stands on z = 0 (z_min within +-5 % of the height of 0), else (cx, cy, z_min) with an INFO; HumanoidRootNode = head of LowerTorso. Whether Studio wants Root somewhere else
   cannot be checked here: verify the import in Studio.
 2 ORIENTATION. vertical (default, the one verified in Studio): every bone head->+Z, roll 0, length 0.1 H. limb: tail at the child head
   (hands/head/feet use their tips), roll aligning local X with world X (flexion of elbow and knee about X; bones parallel to X fall back to
@@ -245,7 +245,9 @@ def resolve_joints(V, joints, joints_json, from_empties, guess):
         if s + "Toe" not in J:
             J[s + "Toe"] = J[s + "Foot"] + np.array([0.0, -0.1 * H, 0.0]); est.append(s + "Toe")
     cy = float((V[:, 1].min() + V[:, 1].max()) / 2)
-    return J, H, zmin, (cx, cy), {"source": src, "tips_estimated": est}
+    on_floor = abs(zmin) <= 0.05 * H
+    root_z = 0.0 if on_floor else zmin
+    return J, H, root_z, (cx, cy), {"source": src, "tips_estimated": est, "root_on_world_floor": on_floor, "z_min": zmin}
 
 
 # --------------------------------------------------------------------------- armature
@@ -313,8 +315,11 @@ def _seg_coords(V, p, q):
     return t, d, L, u
 
 
-def assign_primary(V, seg, H):
-    """One bone per vertex (index into SKIN) + radius per bone (see module docstring, WEIGHTS)."""
+def assign_primary(V, seg, H, ties=None):
+    """One bone per vertex (index into SKIN) + radius per bone (see module docstring, WEIGHTS).
+    Symmetry: a vertex on the mirror plane (|x - cx| < 1e-5 H) valid for BOTH mirror limbs with the same cost goes to their common parent
+    bone (LowerTorso / UpperTorso); when there is no common parent it stays with one of them and `ties` (dict vertex -> (bone_a, bone_b),
+    SKIN indices) asks compute_weights for a 0.5/0.5 split."""
     n = len(V)
     hip, waist, neck = seg["LowerTorso"][0], seg["UpperTorso"][0], seg["Head"][0]
     nax = unit(neck - hip)
@@ -326,10 +331,13 @@ def assign_primary(V, seg, H):
     r = {b: max(0.15 * Ls[b], 1e-3 * H) for b in SKIN}
     eps = 1e-4 * H
     prim = base.copy()
+    cx = 0.5 * (seg["LeftUpperLeg"][0][0] + seg["RightUpperLeg"][0][0])
+    centred = np.abs(V[:, 0] - cx) < 1e-5 * H
     for it in range(6):
         k = 4.0 if it == 0 else K_CLAIM
         best = np.full(n, np.inf)
         claim = np.full(n, -1)
+        costs = {}
         for chain in CHAINS:
             sh_off = np.linalg.norm((seg[chain[0]][0] - hip) - ((seg[chain[0]][0] - hip) @ nax) * nax)
             tprev, Lprev = None, None
@@ -345,10 +353,27 @@ def assign_primary(V, seg, H):
                     ok &= t < L + eps
                 ok &= d <= (k * 1.6 if i == len(chain) - 1 else k) * r[b]
                 cost = np.where(ok, d / r[b], np.inf)
+                costs[b] = cost
                 upd = cost < best
                 best[upd], claim[upd] = cost[upd], SKIN_IDX[b]
                 tprev, Lprev = t, L
         prim = np.where(claim >= 0, claim, base)
+        tie_now = {}
+        for i in np.where(centred & (claim >= 0))[0]:
+            b = SKIN[claim[i]]
+            mb = mirror_name(b)
+            if mb == b or mb not in costs:
+                continue
+            ca, cm = costs[b][i], costs[mb][i]
+            if not np.isfinite(cm) or abs(ca - cm) > 1e-3 * max(ca, 1e-9):
+                continue
+            if PARENT[b] == PARENT[mb] and PARENT[b] in SKIN_IDX:
+                prim[i] = SKIN_IDX[PARENT[b]]
+            else:
+                tie_now[int(i)] = (SKIN_IDX[b], SKIN_IDX[mb])
+        if ties is not None:
+            ties.clear()
+            ties.update(tie_now)
         for b in SKIN:
             m = prim == SKIN_IDX[b]
             if m.sum() < 3:
@@ -363,7 +388,8 @@ def assign_primary(V, seg, H):
 def compute_weights(V, J, H, mode, blend_width):
     """(W (n,15), diagnostics) for rigid/gradient."""
     seg = segments(J)
-    prim, r = assign_primary(V, seg, H)
+    ties = {}
+    prim, r = assign_primary(V, seg, H, ties)
     n = len(V)
     W = np.zeros((n, len(SKIN)))
     W[np.arange(n), prim] = 1.0
@@ -399,7 +425,10 @@ def compute_weights(V, J, H, mode, blend_width):
         W[m, SKIN_IDX[pb]] = 1 - wc[m]
         W[m, SKIN_IDX[cb]] = wc[m]
         nblend += int(m.sum())
-    return W, {"radius": {b: round(float(r[b]), 5) for b in SKIN}, "blended_verts": nblend, "blend_width": blend_width,
+    for i, (a, b) in ties.items():          # on the mirror plane, no common parent: shared 0.5/0.5 between the two mirror bones
+        W[i, :] = 0.0
+        W[i, a] = W[i, b] = 0.5
+    return W, {"radius": {b: round(float(r[b]), 5) for b in SKIN}, "blended_verts": nblend, "blend_width": blend_width, "mirror_ties": len(ties),
                "primary": prim}
 
 
@@ -644,8 +673,12 @@ def run(mesh=None, joints=None, joints_json=None, from_empties=False, guess=Fals
     verdict.append("%s [regla 3] reposo %s: brazo %.1f deg bajo la horizontal%s" % (
         "WARN" if rest == "I" else "INFO", rest, ang, " (I deforma peor: usa A30 o T)" if rest == "I" else ""))
     verdict.append("INFO [regla 2] orientacion %s: escala 1, sin rotacion de objeto, use_deform False en Root y HumanoidRootNode" % bone_axis)
-    verdict.append("INFO [regla 10] Root en (%.3f, %.3f, %.3f) = suelo del personaje (z_min); comprueba en Studio el import" %
-                   (centre[0], centre[1], floor))
+    if notes["root_on_world_floor"]:
+        verdict.append("INFO [regla 10] Root en (%.3f, %.3f, 0) = suelo del mundo (el personaje apoya en z = 0, z_min %.4f); comprueba en Studio el import" %
+                       (centre[0], centre[1], notes["z_min"]))
+    else:
+        verdict.append("INFO [regla 10] Root en (%.3f, %.3f, %.3f) = z_min de la malla (el personaje NO apoya en z = 0, fuera de +-5%% de la altura); "
+                       "comprueba en Studio el import" % (centre[0], centre[1], floor))
 
     # weights
     diag = {}

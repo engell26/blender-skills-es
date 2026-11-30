@@ -3,7 +3,8 @@
 Usage:
   blender -b f.blend -P silhouette.py -- --obj Body Head --views front,side,34 --out //sil
   blender -b f.blend -P silhouette.py -- --collection Prop --ref ref_front.png --ref-view front
-        [--metric fill|contour|both] [--mirror-ref]
+        [--metric fill|contour|both] [--mirror-ref] [--align bbox|centroid|feet]
+  blender -b f.blend -P silhouette.py -- --obj Body_Geo ... --armature R15_Rig --pose-json pose.json --ref ref.png
   blender -b --factory-startup -P silhouette.py -- --demo [figure|islands] --out /tmp/sil
 Per view: PNG path, silhouette bbox aspect (w/h px), fill fraction (of bbox and of image) and
 number of separate islands (>= --min-island px; catches floating parts). Views: front (ortho,
@@ -20,6 +21,13 @@ same height and centered; --metric fill|contour|both (default both):
 --mirror-ref also compares against the mirrored reference and against the mean of its two symmetric halves
 (each half reflected about the best symmetry axis, averaged, kept where >= 0.5) and reports the best
 (lowest contour mean; fewest failing rows, then highest iou, when only fill is asked) as "variant": for asymmetric reference poses.
+--align (default bbox, the old behaviour) sets the horizontal alignment of model and reference after the height normalisation:
+ bbox     both centered by their bounding box (a longer heel shifts the whole figure);
+ centroid both aligned on the horizontal centroid of their area;
+ feet     both aligned on the horizontal centroid of their base (the lowest 5 % of the rows; the bottom row is already shared by the
+          height crop), so a longer heel or a raised arm does not shift the figure.
+--pose-json file.json --armature NAME: pose bone rotations {"LeftUpperArm": [x, y, z], ...} in degrees (Euler XYZ, bone-local space) applied
+before rendering and restored afterwards (the rest pose is not touched), to compare in the pose of the reference. Needs --armature.
 Engine: Workbench (flat light), EEVEE only if Workbench fails; the result says which ("engine").
 Python: import silhouette; silhouette.run(obj=["Body"], views="front", ref=...)
 """
@@ -138,8 +146,13 @@ def _crop(mask):
     return mask[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
 
 
-def _normalize(mask, width):
-    """Crop, resize (nearest) to CANVAS_H rows, center on a width-px canvas."""
+ALIGNS = ("bbox", "centroid", "feet")
+FEET_BAND = 0.05      # fraction of the height used as "base" by --align feet
+
+
+def _normalize(mask, width, align="bbox"):
+    """Crop, resize (nearest) to CANVAS_H rows, place on a width-px canvas: centered by bbox, or (centroid/feet) with the
+    horizontal centroid of the area / of the base band on the canvas centre."""
     import numpy as np
     m = _crop(mask)
     h, w = m.shape
@@ -147,8 +160,15 @@ def _normalize(mask, width):
     yi = np.minimum((np.arange(CANVAS_H) * h / CANVAS_H).astype(int), h - 1)
     xi = np.minimum((np.arange(nw) * w / nw).astype(int), w - 1)
     out = np.zeros((CANVAS_H, width), dtype=bool)
+    m2 = m[np.ix_(yi, xi)]
     x0 = (width - nw) // 2
-    out[:, x0:x0 + nw] = m[np.ix_(yi, xi)]
+    if align != "bbox":
+        band = m2[int(CANVAS_H * (1 - FEET_BAND)):] if align == "feet" else m2
+        cols = np.nonzero(band)[1]
+        if len(cols):
+            x0 = width // 2 - int(round(float(cols.mean())))
+    lo, hi = max(0, -x0), min(nw, width - x0)
+    out[:, x0 + lo:x0 + hi] = m2[:, lo:hi]
     return out
 
 
@@ -166,10 +186,10 @@ def rows_from(a, b):
     return rows
 
 
-def compare(model, ref):
-    """IoU and per-row width deviation of two bool masks (same-height, centered)."""
+def compare(model, ref, align="bbox"):
+    """IoU and per-row width deviation of two bool masks (same-height, aligned as `align`)."""
     wid = max(_crop(model).shape[1], _crop(ref).shape[1]) * 3 + 8
-    a, b = _normalize(model, wid), _normalize(ref, wid)
+    a, b = _normalize(model, wid, align), _normalize(ref, wid, align)
     iou = float((a & b).sum() / max(1, (a | b).sum()))
     return iou, rows_from(a, b), a, b
 
@@ -384,6 +404,43 @@ def _render_views(objs, views, outdir, res):
                 pass
 
 
+class _Posed:
+    """Apply {bone: [x, y, z] degrees} as local Euler XYZ rotations on the pose bones; restore the previous pose on exit."""
+    def __init__(self, arm, pose):
+        self.arm, self.pose, self.saved = arm, pose, []
+
+    def __enter__(self):
+        for name, rot in self.pose.items():
+            pb = self.arm.pose.bones.get(name)
+            if pb is None:
+                raise ValueError(f"pose bone not found in {self.arm.name!r}: {name!r}")
+            if not (isinstance(rot, (list, tuple)) and len(rot) == 3):
+                raise ValueError(f"pose of {name!r} must be [x, y, z] degrees")
+            self.saved.append((pb, pb.rotation_mode, tuple(pb.rotation_euler), tuple(pb.rotation_quaternion)))
+            pb.rotation_mode = "XYZ"
+            pb.rotation_euler = tuple(math.radians(float(a)) for a in rot)
+        bpy.context.view_layer.update()
+        return self
+
+    def __exit__(self, *exc):
+        for pb, mode, eul, quat in reversed(self.saved):
+            pb.rotation_mode = mode
+            pb.rotation_euler = eul
+            pb.rotation_quaternion = quat
+        bpy.context.view_layer.update()
+
+
+def _load_pose(pose_json):
+    import json
+    if isinstance(pose_json, dict):
+        return pose_json
+    pp = bpy.path.abspath(pose_json)
+    if not os.path.isfile(pp):
+        raise ValueError(f"pose json not found: {pose_json!r}")
+    with open(pp) as f:
+        return json.load(f)
+
+
 # ---------------------------------------------------------------- demo scenes
 def _box(name, size, loc):
     me = bpy.data.meshes.new(name)
@@ -412,7 +469,7 @@ def _demo_figure(head_w):
 # ---------------------------------------------------------------- run
 def run(obj=None, collection=None, views="front,side,34", out=None, res=512, ref=None,
         ref_view="front", ref_invert=False, ref_threshold=128, min_island=20, demo=None,
-        metric="both", mirror_ref=False, **_):
+        metric="both", mirror_ref=False, align="bbox", pose_json=None, armature=None, **_):
     import numpy as np
     bx.object_mode()
     res = min(int(res), 1024)
@@ -426,6 +483,14 @@ def run(obj=None, collection=None, views="front,side,34", out=None, res=512, ref
         raise ValueError(f"unknown views {bad}; valid: {sorted(VIEWS)}")
     if metric not in ("fill", "contour", "both"):
         raise ValueError("--metric must be fill, contour or both")
+    if align not in ALIGNS:
+        raise ValueError(f"--align must be one of {list(ALIGNS)}")
+    pose = None
+    if pose_json:
+        if not armature:
+            raise ValueError("--pose-json needs --armature")
+        pose = _load_pose(pose_json)
+        arm_ob = bx.objects([armature], types=("ARMATURE",))[0]
     demo_notes = None
     if demo:
         if demo == "islands":
@@ -449,8 +514,14 @@ def run(obj=None, collection=None, views="front,side,34", out=None, res=512, ref
             objs = [o for o in bx.objects(obj) if o.type == "MESH"]
         if not objs:
             raise ValueError("no mesh objects")
-    paths, engine = _render_views(objs, vlist, outdir, res)
+    if pose:
+        with _Posed(arm_ob, pose):
+            paths, engine = _render_views(objs, vlist, outdir, res)
+    else:
+        paths, engine = _render_views(objs, vlist, outdir, res)
     result = {"ok": True, "engine": engine, "res": res, "views": {}, "verdict": []}
+    if pose:
+        result["pose_json"] = {"armature": armature, "bones": len(pose)}
     if demo_notes:
         result["demo"] = demo_notes
     masks = {}
@@ -479,7 +550,7 @@ def run(obj=None, collection=None, views="front,side,34", out=None, res=512, ref
             raise ValueError(f"reference not found: {ref!r}")
         g = _load_gray(rp)
         rmask = (g > ref_threshold / 255.0) if ref_invert else (g < ref_threshold / 255.0)
-        iou, rows, a, b = compare(masks[ref_view], rmask)
+        iou, rows, a, b = compare(masks[ref_view], rmask, align)
         cands = {"ref": (iou, rows, a, b)}
         if mirror_ref:
             for name, vb in ref_variants(b).items():
@@ -509,7 +580,7 @@ def run(obj=None, collection=None, views="front,side,34", out=None, res=512, ref
         op = os.path.join(outdir, f"overlay_{ref_view}.png")
         _save_rgb(op, ov)
         result["ref"] = {"view": ref_view, "metric": metric, "iou": round(iou, 3), "rows": rows,
-                         "bad_rows": bad_rows, "overlay": op,
+                         "bad_rows": bad_rows, "overlay": op, "align": align,
                          "legend": "negro=ambos, rojo=solo ref, cian=solo modelo"}
         if want_c:
             result["ref"]["contour"] = table[best]["contour"]
@@ -554,5 +625,10 @@ if __name__ == "__main__":
                    help="reference comparison: filled rows, contour distance or both (default)")
     p.add_argument("--mirror-ref", dest="mirror_ref", action="store_true",
                    help="also compare with the mirrored reference and the mean of its symmetric halves; report the best")
+    p.add_argument("--align", choices=list(ALIGNS), default="bbox",
+                   help="horizontal alignment with the reference: bbox (default), centroid of the area, feet = centroid of the base")
+    p.add_argument("--pose-json", dest="pose_json", default=None,
+                   help="JSON {bone: [x,y,z] degrees, local Euler XYZ} applied while rendering, then restored; needs --armature")
+    p.add_argument("--armature", default=None, help="armature object for --pose-json")
     p.add_argument("--demo", nargs="?", const="figure", choices=["figure", "islands"], default=None)
     bx.cli(run, p)

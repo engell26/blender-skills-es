@@ -9,6 +9,11 @@ Devuelve un JSON con las metricas y `verdict` (lista de avisos, cada uno apunta 
 --fix solo hace operaciones seguras sobre la malla: merge 1e-4, borrar caras duplicadas (mismo conjunto de
 vertices), borrar vertices/aristas sueltos, recalcular normales. NO toca escala/rotacion/origen (eso es
 decision tuya: transform_apply / origin_set, reglas 8-11).
+
+--allow-joint-rings (automatico en objetos *_Geo con modificador Armature): en un personaje partido los anillos de junta quedan abiertos a
+proposito (game-rigging regla 9). Una arista de borde abierto cuenta como junta si sus dos vertices coinciden (<= 1e-4 x altura del
+personaje) con vertices de borde de OTRA pieza de la misma armadura: pasa a una linea INFO ("joint_ring_edges"); las aristas de borde
+sin pareja siguen como aviso ("boundary_edges"). Las demos no tienen armadura: sin cambios.
 """
 import math
 import sys
@@ -27,6 +32,76 @@ EDGE_EPS = 1e-8          # arista de longitud cero (umbral nuestro)
 PLANAR_REL = 0.01        # n-gon no plano: distancia al plano > 1 % del tamano de la cara (umbral nuestro)
 SCALE_EPS = 1e-4
 LIST_CAP = 20
+
+
+# ---------------------------------------------------------------- joint rings (intentional open rings of a split character)
+JOINT_TOL_REL = 1e-4     # of the character height (game-rigging rule 9)
+
+
+def _armature_of(ob):
+    for m in ob.modifiers:
+        if m.type == "ARMATURE" and m.object is not None:
+            return m.object
+    return None
+
+
+def _boundary_world(ob, evaluated=False):
+    """(world coords (n,3) of the vertices, boundary edges (k,2) = edges with exactly 1 face) of a mesh object."""
+    import numpy as np
+    eo = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()) if evaluated else ob
+    me = eo.to_mesh() if evaluated else ob.data
+    try:
+        n, ne = len(me.vertices), len(me.edges)
+        co = np.empty(n * 3)
+        me.vertices.foreach_get("co", co)
+        ed = np.empty(ne * 2, dtype=np.int64)
+        me.edges.foreach_get("vertices", ed)
+        lo = np.empty(len(me.loops), dtype=np.int64)
+        me.loops.foreach_get("edge_index", lo)
+    finally:
+        if evaluated:
+            eo.to_mesh_clear()
+    M = np.array(ob.matrix_world)
+    return co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3], ed.reshape(-1, 2)[np.bincount(lo, minlength=ne) == 1]
+
+
+def joint_ring_edges(ob, evaluated=False, force=False):
+    """Boundary edges of `ob` that are intentional joint rings: both vertices coincide (<= 1e-4 x character height) with boundary
+    vertices of ANOTHER piece of the same armature. Active when `force` (--allow-joint-rings) or when the object is called *_Geo and
+    has an Armature modifier. -> None when inactive, else {"joint": n, "unpaired": n, "partners": [piece names]}."""
+    import numpy as np
+    from mathutils import kdtree
+    arm = _armature_of(ob)
+    if not force and not (ob.name.endswith("_Geo") and arm is not None):
+        return None
+    V, be = _boundary_world(ob, evaluated)
+    others = [o for o in bpy.data.objects if o is not ob and o.type == "MESH" and arm is not None and _armature_of(o) is arm]
+    pts, names, allz = [], [], [V[:, 2]]
+    for o in others:
+        Vo, bo = _boundary_world(o, evaluated)
+        allz.append(Vo[:, 2])
+        if len(bo):
+            bv = np.unique(bo.ravel())
+            pts.append(Vo[bv])
+            names += [o.name] * len(bv)
+    if len(be) == 0:
+        return {"joint": 0, "unpaired": 0, "partners": []}
+    H = float(max(z.max() for z in allz) - min(z.min() for z in allz))
+    tol = JOINT_TOL_REL * H
+    if not pts:
+        return {"joint": 0, "unpaired": int(len(be)), "partners": []}
+    P = np.concatenate(pts)
+    kd = kdtree.KDTree(len(P))
+    for i, p in enumerate(P):
+        kd.insert(p.tolist(), i)
+    kd.balance()
+    hit = {}
+    for v in np.unique(be.ravel()):
+        _, j, d = kd.find(V[v].tolist())
+        hit[int(v)] = names[j] if d <= tol else None
+    joint = [(a, b) for a, b in be.tolist() if hit[a] and hit[b]]
+    return {"joint": len(joint), "unpaired": int(len(be) - len(joint)),
+            "partners": sorted({hit[a] for a, b in joint} | {hit[b] for a, b in joint})}
 
 
 # ---------------------------------------------------------------- helpers
@@ -141,7 +216,7 @@ def _origin_class(bm):
 
 
 # ---------------------------------------------------------------- audit
-def audit_bm(bm, ob):
+def audit_bm(bm, ob, joint_rings=False):
     bm.verts.ensure_lookup_table()
     bm.edges.ensure_lookup_table()
     bm.faces.ensure_lookup_table()
@@ -179,6 +254,7 @@ def audit_bm(bm, ob):
         if d / math.sqrt(area) > PLANAR_REL:
             nonplanar.append(f.index)
 
+    jr = joint_ring_edges(ob, force=joint_rings) if boundary else None
     closed = bool(bm.faces) and not boundary and not nonman and not loose_e
     vol = _signed_volume(bm) if bm.faces else 0.0
     det = ob.matrix_world.to_3x3().determinant()
@@ -206,7 +282,8 @@ def audit_bm(bm, ob):
         "duplicate_faces_same_verts": len(dup_faces),
         "loose_verts": len(loose_v), "loose_edges": len(loose_e),
         "degenerate_faces": len(degen_f), "zero_length_edges": len(zero_e),
-        "nonmanifold_edges": len(nonman), "boundary_edges": len(boundary),
+        "nonmanifold_edges": len(nonman), "boundary_edges": len(boundary) - (jr["joint"] if jr else 0),
+        "joint_ring_edges": jr["joint"] if jr else 0, "joint_ring_partners": jr["partners"] if jr else [],
         "inconsistent_winding_edges": winding,
         "closed_mesh": closed,
         "signed_volume": round(vol, 6) if closed else None,
@@ -258,6 +335,9 @@ def verdict(r):
         v.append(f"degenerados: {r['degenerate_faces']} caras de area<1e-10, {r['zero_length_edges']} aristas de largo 0: dissolve_degenerate (regla 13)")
     if r["nonmanifold_edges"]:
         v.append(f"{r['nonmanifold_edges']} aristas no-manifold (3+ caras): caras internas o duplicadas (regla 14)")
+    if r["joint_ring_edges"]:
+        v.append(f"INFO {r['joint_ring_edges']} aristas de anillo de junta abierto a proposito (coinciden con bordes de {r['joint_ring_partners']}): "
+                 "correcto en un personaje partido (game-rigging regla 9) (regla 14)")
     if r["boundary_edges"]:
         v.append(f"{r['boundary_edges']} aristas de borde abierto (aceptable solo si la malla es abierta a proposito) (regla 14)")
     if r["inconsistent_winding_edges"]:
@@ -303,13 +383,13 @@ def fix_bm(bm):
     return done
 
 
-def audit_object(ob, fix=False):
+def audit_object(ob, fix=False, joint_rings=False):
     _bpyx.object_mode()
     bpy.context.view_layer.update()  # matrix_world al dia (objetos recien creados)
     bm = bmesh.new()
     bm.from_mesh(ob.data)
     try:
-        before = audit_bm(bm, ob)
+        before = audit_bm(bm, ob, joint_rings)
         if not fix:
             return before
         done = fix_bm(bm)
@@ -318,7 +398,7 @@ def audit_object(ob, fix=False):
         after_bm = bmesh.new()
         after_bm.from_mesh(ob.data)
         try:
-            after = audit_bm(after_bm, ob)
+            after = audit_bm(after_bm, ob, joint_rings)
         finally:
             after_bm.free()
         return {"name": ob.name, "fix_done": done, "before": before, "after": after,
@@ -372,7 +452,7 @@ def _inside_out_cube_check():
 
 
 # ---------------------------------------------------------------- run / CLI
-def run(obj=None, all=False, demo=False, fix=False, save=None):
+def run(obj=None, all=False, demo=False, fix=False, save=None, allow_joint_rings=False):
     if demo:
         ob = build_demo()
         objs = [ob]
@@ -382,7 +462,7 @@ def run(obj=None, all=False, demo=False, fix=False, save=None):
         objs = [o for o in bpy.context.scene.objects if o.type == "MESH"]
     else:
         objs = _bpyx.objects(None)
-    res = [audit_object(o, fix=fix) for o in objs]
+    res = [audit_object(o, fix=fix, joint_rings=allow_joint_rings) for o in objs]
     out = {"ok": True, "fix": fix, "objects": res}
     if demo:
         out["demo_extra_inside_out_cube"] = _inside_out_cube_check()
@@ -392,7 +472,7 @@ def run(obj=None, all=False, demo=False, fix=False, save=None):
 
 
 def all_clean(res):
-    return all(not r["verdict"] for r in res)
+    return all(not [x for x in r["verdict"] if not x.startswith("INFO")] for r in res)
 
 
 def _main():
@@ -402,6 +482,9 @@ def _main():
     p.add_argument("--demo", action="store_true")
     p.add_argument("--fix", action="store_true")
     p.add_argument("--save", default=None)
+    p.add_argument("--allow-joint-rings", action="store_true", dest="allow_joint_rings",
+                   help="open boundary edges whose vertices coincide with boundary vertices of another piece of the same armature are "
+                        "intentional joints (INFO); automatic for objects called *_Geo with an Armature modifier")
     _bpyx.cli(run, p)
 
 

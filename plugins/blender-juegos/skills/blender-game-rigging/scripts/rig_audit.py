@@ -261,25 +261,90 @@ def run_rom(arm, pieces, H, jr, keep=False):
 
 
 # --------------------------------------------------------------------------- static checks
-def _section_offset(P, A, B, V, signed_axis):
-    """Offset of pivot P from the centre of the section of V in the plane normal to the bend bisector, in r. -> (norm_r, signed_r, r)."""
+def rigid_vertex_mask(ob):
+    """True for the vertices of rigid components: connected pieces of the mesh whose every vertex has ONE bone with weight >= 0.99
+    (accessories welded into a piece). The body of a piece blends at its joints, so it is never rigid."""
+    me = ob.data
+    n = len(me.vertices)
+    parent = list(range(n))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for e in me.edges:
+        ra, rb = find(e.vertices[0]), find(e.vertices[1])
+        if ra != rb:
+            parent[ra] = rb
+    lab = np.array([find(i) for i in range(n)], dtype=np.int64)
+    top_g = np.full(n, -1, dtype=np.int64)
+    top_w = np.zeros(n)
+    for v in me.vertices:
+        for g in v.groups:
+            if g.weight > top_w[v.index]:
+                top_w[v.index], top_g[v.index] = g.weight, g.group
+    rigid = np.zeros(n, dtype=bool)
+    for c in np.unique(lab):
+        m = lab == c
+        if (top_w[m] >= 0.99).all() and len(set(top_g[m].tolist())) == 1:
+            rigid[m] = True
+    return rigid
+
+
+def _flat_rings(V, a, P, tol):
+    """Complete flat rings of V along axis a: vertices within tol of one plane s=(V-P).a, >= 6 of them, surrounding their centre
+    (largest angular gap <= 100 deg). -> list of (s, centre(3), mean radius) sorted by s."""
+    s = (V - P) @ a
+    ref = np.array([0.0, 1.0, 0.0]) if abs(a[1]) < 0.9 else np.array([1.0, 0.0, 0.0])
+    e1 = rr.unit(np.cross(a, ref))
+    e2 = np.cross(a, e1)
+    rings, left = [], np.ones(len(V), dtype=bool)
+    while left.sum() >= 6:
+        idx = np.where(left)[0]
+        sl = s[idx]
+        cnt = (np.abs(sl[:, None] - sl[None, :]) <= tol).sum(1)
+        k = int(np.argmax(cnt))
+        if cnt[k] < 6:
+            break
+        g = idx[np.abs(sl - sl[k]) <= tol]
+        left[g] = False
+        Q = V[g]
+        c = Q.mean(0)
+        d = Q - c
+        ang = np.sort(np.arctan2(d @ e2, d @ e1))
+        gaps = np.diff(np.append(ang, ang[0] + 2 * math.pi))
+        rad = np.linalg.norm(d - np.outer(d @ a, a), axis=1)
+        if gaps.max() > math.radians(100) or rad.mean() < 1e-9:
+            continue
+        rings.append((float(s[g].mean()), c, float(rad.mean())))
+    rings.sort(key=lambda r: r[0])
+    return rings
+
+
+def _section_offset(P, A, B, V, signed_axis, tol=None):
+    """Offset of pivot P from the centre of the mesh section there, in r (r = mean radius of the joint rings). V = vertices of the member
+    pieces WITHOUT rigid components. The section is taken from the nearest complete flat ring on each side of the pivot plane (normal to the
+    bend bisector); the ring centres are interpolated linearly at the plane. -> (norm_r, signed_r, r) or None when there is no ring on a side."""
     a1, a2 = rr.unit(P - A), rr.unit(B - P)
     a = rr.unit(a1 + a2)
     if np.linalg.norm(a) < 1e-9:
         a = a2
-    s = (V - P) @ a
     Lmin = min(np.linalg.norm(P - A), np.linalg.norm(B - P))
-    order = np.sort(np.abs(s))
-    smax = max(0.1 * Lmin, order[min(7, len(order) - 1)])
-    sel = np.abs(s) <= smax
-    q = V[sel] - P - np.outer(s[sel], a)
-    ref = np.array([0.0, 1.0, 0.0]) if abs(a[1]) < 0.9 else np.array([1.0, 0.0, 0.0])
-    e1 = rr.unit(np.cross(a, ref))
-    e2 = np.cross(a, e1)
-    x1, x2 = q @ e1, q @ e2
-    c = np.array([(x1.min() + x1.max()) / 2, (x2.min() + x2.max()) / 2])
-    r = ((x1.max() - x1.min()) + (x2.max() - x2.min())) / 4
-    off = -(c[0] * e1 + c[1] * e2)
+    tol = tol if tol is not None else 0.004 * Lmin
+    if len(V) < 6:
+        return None
+    rings = [r for r in _flat_rings(V, a, P, tol) if abs(r[0]) <= Lmin]
+    neg = [r for r in rings if r[0] <= 0]
+    pos = [r for r in rings if r[0] > 0]
+    if not neg or not pos:
+        return None
+    r0, r1 = max(neg, key=lambda r: r[0]), min(pos, key=lambda r: r[0])
+    t = (0.0 - r0[0]) / (r1[0] - r0[0])
+    c = r0[1] + (r1[1] - r0[1]) * t
+    r = (r0[2] + r1[2]) / 2
+    off = P - c
+    off = off - (off @ a) * a
     return float(np.linalg.norm(off) / r), float(off @ signed_axis / r), float(r)
 
 
@@ -458,17 +523,23 @@ def run(armature=None, meshes=None, roblox=True, rom=True, demo=None, _keep=Fals
             v.append("INFO [regla 3] reposo %s: brazo %.1f deg bajo la horizontal; recomendacion del lab: A30 si el juego deja los brazos "
                      "colgando (Roblox), T si hay mucho brazo por encima de la cabeza" % (cls, ang))
         # ---- R4 pivots
-        by = {_piece_name(o): rr.world_verts(o) for o in pieces}
+        by = {_piece_name(o): rr.world_verts(o)[~rigid_vertex_mask(o)] for o in pieces}
         piv = {}
         for s in ("Left", "Right"):
             for pb, cb, nxt, ax in ((s + "UpperArm", s + "LowerArm", s + "Hand", 1.0), (s + "UpperLeg", s + "LowerLeg", s + "Foot", -1.0)):
                 if pb in by and cb in by:
                     Vp = np.concatenate([by[pb], by[cb]])
-                    nr, sg, r_ = _section_offset(heads[cb][0], heads[pb][0], heads[nxt][0], Vp, np.array([0.0, ax, 0.0]))
+                    res = _section_offset(heads[cb][0], heads[pb][0], heads[nxt][0], Vp, np.array([0.0, ax, 0.0]))
+                    if res is None:
+                        piv[cb] = None
+                        v.append("INFO [regla 4] pivote %s: no medible (no hay un anillo plano completo a cada lado del pivote en las piezas del miembro)" % cb)
+                        continue
+                    nr, sg, r_ = res
                     piv[cb] = {"offset_r": round(nr, 3), "outer_r": round(sg, 3), "r": round(r_, 4)}
         out["pivots"] = piv
-        worst = max(piv.values(), key=lambda d: d["offset_r"]) if piv else None
         for n, d in piv.items():
+            if d is None:
+                continue
             lvl = "WARN" if d["offset_r"] > 0.5 else "INFO"
             v.append("%s [regla 4] pivote %s a %.2f r del centro de la seccion (r=%.4f; %+.2f r hacia el lado exterior del doblez)%s" %
                      (lvl, n, d["offset_r"], d["r"], d["outer_r"], ": reubica el pivote" if lvl == "WARN" else ""))

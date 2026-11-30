@@ -1,7 +1,7 @@
 """Pose test: bend bones and measure volume, joint cross-section and self-intersections.
 
 Usage: blender -b f.blend -P pose_test.py -- --obj Body --armature Arm [--bones forearm.L shin.R] [--angles 90 135]
-       blender -b f.blend -P pose_test.py -- --obj Head_Geo UpperTorso_Geo ... [--armature Arm] [--exclude-rigid]
+       blender -b f.blend -P pose_test.py -- --obj Head_Geo UpperTorso_Geo ... [--armature Arm] [--include-rigid] [--closed-limb]
        blender -b f.blend -P pose_test.py -- --armature Arm      (every mesh with an Armature modifier on Arm)
        blender -b --factory-startup -P pose_test.py -- --demo [trend|adversarial|r15]
 Several objects are joined (evaluated, world space; temp arrays only, the scene is untouched), joint vertices merged
@@ -14,15 +14,22 @@ Method (lab M2): each listed bone is rotated by +angle (every other pose bone at
                      (Rl = B^-1 R B) so the result is the limb flexion whatever the bone roll. Both directions are
                      measured (+angle and -angle, "direction" forward = tip towards -Y / back); the verdict reads the
                      natural one (arms forward, legs back; ball joints: both).
+ "r" everywhere below = the radius of the CHILD limb (the tested bone: forearm for the elbow, shin for the knee)
+                  at the joint, not of the parent segment (JSON: radius_m, r_is).
  volume_ratio   = |signed volume| posed / rest over the connected mesh component(s) that carry weight
-                  on the bone (null if those are not closed). A one-piece body dilutes this number:
-                  trust cross_section there.
+                  on the bone (volume_mode "components"). A one-piece body dilutes this number: trust cross_section there.
+                  Split characters (pieces with OPEN joint rings, game-rigging rule 9) have no closed component: the mode
+                  switches to "closed_limb" by itself (--closed-limb forces it): the limb region (faces whose dominant group is
+                  the bone, its descendants and, for hinges, its parent; closed rigid accessories left out) is cut from the welded pieces, every cut hole is filled
+                  with a fan to the loop centre (as limb_volume.py) and the closed volume is measured at rest and posed.
  cross_section  = min over joint-region verts (|axial| <= r, radial <= 2 r; widened to 2.5 r when no ring lies within +-r) of the distance to the bend
                   axis (line through the bone head along the bend axis) divided by r; the region only holds verts whose
                   DOMINANT weight is the tested bone or its parent (not neighbours hanging beside it);
                   "_inner" only the verts on the inner side (the verdict uses it: odd-sided rings put a vertex on the axis, distance 0 at rest); "_rest" is the same number at rest.
-                  --exclude-rigid drops verts of pieces that cannot deform (connected components whose verts all have
-                  a single bone with weight >= 0.99).
+                  Rigid pieces (connected components whose verts all have a single bone with weight >= 0.99: welded accessories)
+                  are EXCLUDED by default from the region, the volume and the limb faces (--include-rigid turns it off;
+                  --exclude-rigid is accepted and is the default; if EVERY piece carrying the bone is rigid, as in Roblox R15 rigid parts,
+                  nothing is excluded for that bone and the first row says so). Without it a rigid shoulder pad dropped the elbow section to 0.25.
  self_intersect_new_pairs = triangle pairs that overlap (sharing no vertex, merged joint verts count as shared) in the pose and not at rest.
  rigid_error_m  = max distance of verts with weight 1 on the bone to the rigid expectation (validates
                   the rotation). Restores every pose bone afterwards.
@@ -111,7 +118,58 @@ def _set_rotation(pb, mode, th_rad, B3, A3, xw):
     pb.rotation_quaternion = Rl.to_quaternion()
 
 
-def measure(obs, ao, bone_name, angles, exclude_rigid=False):
+def limb_bone_names(ao, bone, hinge, names):
+    """Bones whose faces make the limb region of `bone`: the bone, all its descendants and, for hinges (elbow, knee), its parent."""
+    out, stack = set(), [bone]
+    while stack:
+        b = stack.pop()
+        out.add(b.name)
+        stack.extend(b.children)
+    if hinge and bone.parent is not None:
+        out.add(bone.parent.name)
+    return [n for n in names if n in out]
+
+
+def limb_region_tris(tris, W, names, limb_names, rep, rigid_v=None):
+    """Triangles (welded vertex ids) whose dominant group (largest summed weight over the 3 corners) is in limb_names,
+    without triangles that touch the vertices flagged in rigid_v (closed rigid accessories)."""
+    idx = [names.index(n) for n in limb_names]
+    if not idx:
+        return np.zeros((0, 3), dtype=np.int64)
+    tw = W[tris[:, 0]] + W[tris[:, 1]] + W[tris[:, 2]]
+    own = (tw.sum(axis=1) > 0) & np.isin(np.argmax(tw, axis=1), idx)
+    if rigid_v is not None:
+        own &= ~rigid_v[tris].any(axis=1)
+    t = rep[tris[own]]
+    return t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 0] != t[:, 2])]
+
+
+def closed_volume(co, T, rep):
+    """Signed volume of the triangle region T (welded ids) closed with a fan per open loop (cut holes), the fan centre being the
+    mean of the loop vertices of the CURRENT positions `co` (as limb_volume.py)."""
+    directed = {(int(a), int(b)) for t in T for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0]))}
+    bnd = [(a, b) for a, b in directed if (b, a) not in directed]
+    parent = {}
+
+    def find(x):
+        while parent.setdefault(x, x) != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for a, b in bnd:
+        parent[find(a)] = find(b)
+    loops = {}
+    for a, b in bnd:
+        loops.setdefault(find(a), set()).update((a, b))
+    centre = {k: co[list(v)].mean(axis=0) for k, v in loops.items()}
+    extra_co = [centre[k] for k in loops]
+    cid = {k: len(co) + i for i, k in enumerate(loops)}
+    fan = np.array([(b, a, cid[find(a)]) for a, b in bnd], dtype=np.int64).reshape(-1, 3)
+    allco = np.vstack([co] + [np.array(extra_co).reshape(-1, 3)]) if extra_co else co
+    return signed_volume(allco, np.vstack([T, fan]))
+
+
+def measure(obs, ao, bone_name, angles, exclude_rigid=True, closed_limb=False):
     """Rows (one per angle, and per direction for vertical bones) for one bone. Rest pose is restored afterwards."""
     if bone_name not in ao.data.bones:
         raise KeyError("bone not found: %s" % bone_name)
@@ -165,13 +223,15 @@ def measure(obs, ao, bone_name, angles, exclude_rigid=False):
         allowed = (dom == gi) | ((dom == pgi) if pgi is not None else False)
         lab = components(len(co0), rest["edges"])          # per-piece connectivity (unmerged)
         rigid_n = 0
+        rigid_skipped = False
+        rigid_v = np.zeros(len(co0), dtype=bool)
         if exclude_rigid:
-            d99 = np.where(W.max(axis=1) >= 0.99, np.argmax(W, axis=1), -1)
-            mn = np.full(len(co0), 10 ** 9)
-            mx = np.full(len(co0), -1)
-            np.minimum.at(mn, lab, d99)
-            np.maximum.at(mx, lab, d99)
-            rigid_v = (mn[lab] == mx[lab]) & (mn[lab] >= 0)
+            rigid_v = cb.rigid_vertex_mask(len(co0), rest["edges"], W)
+            if (~rigid_v[own]).sum() < 3:
+                # every piece that carries this bone is rigid (Roblox R15 rigid parts): nothing left to measure, keep them
+                rigid_v[:] = False
+                exclude_rigid = False
+                rigid_skipped = True
             rigid_n = int(rigid_v.sum())
             allowed &= ~rigid_v
         window = 1.0
@@ -182,12 +242,26 @@ def measure(obs, ao, bone_name, angles, exclude_rigid=False):
         if len(region) == 0:
             raise ValueError("no joint-region verts for '%s'%s" % (bone_name, " (all rigid pieces excluded)" if exclude_rigid else ""))
         d0 = np.sqrt(ly0 ** 2 + lz0 ** 2)
-        # volume scope: components with weight on this bone
-        comp_ids = np.unique(lab[own])
+        # volume scope: components with weight on this bone (rigid ones excluded unless --include-rigid)
+        comp_ids = np.unique(lab[own[~rigid_v[own]]])
         tri_in = np.isin(lab[tris[:, 0]], comp_ids)
         edge_in = np.isin(lab[rest["edges"][:, 0]], comp_ids)
-        closed = bool((rest["edge_faces"][edge_in] == 2).all())
-        vol0 = abs(signed_volume(co0, tris[tri_in])) if closed else None
+        closed = bool(len(comp_ids)) and bool((rest["edge_faces"][edge_in] == 2).all())
+        # pieces with open joint rings (split character): close the limb region instead (limb_volume style)
+        use_cl = bool(closed_limb) or not closed
+        limb_names = limb_bone_names(ao, bone, bool(RX_HINGE.search(bone_name.lower().replace(".", "_"))), names)
+        limb_tris = None
+        if use_cl:
+            # rigid components that are closed on their own are accessories (dropped from the limb volume); open rigid pieces
+            # (a hand split off at the wrist ring) are part of the limb surface and stay, otherwise the cut would add a fake hole
+            opn = np.zeros(lab.max() + 1, dtype=bool)
+            opn[lab[rest["edges"][rest["edge_faces"] != 2, 0]]] = True
+            acc_v = (rigid_v & ~opn[lab]) if exclude_rigid else None
+            limb_tris = limb_region_tris(tris, W, names, limb_names, rep, acc_v)
+            vol0 = abs(closed_volume(co0, limb_tris, rep)) if len(limb_tris) else 0.0
+            closed = vol0 > 0
+        else:
+            vol0 = abs(signed_volume(co0, tris[tri_in])) if closed else None
         pairs0 = overlap_pairs(co0, tris, rep)
         rigid = np.where(W[:, gi] >= 0.999)[0]
         orig_mode = pb.rotation_mode
@@ -202,7 +276,10 @@ def measure(obs, ao, bone_name, angles, exclude_rigid=False):
                 ly, lz = rel @ yw, rel @ zw
                 d = np.sqrt(ly ** 2 + lz ** 2)
                 inner = region[(lz0[region] > 1e-9) if sgn > 0 else (lz0[region] < -1e-9)]
-                vol = abs(signed_volume(co, tris[tri_in])) if closed else None
+                if closed and use_cl:
+                    vol = abs(closed_volume(co, limb_tris, rep))
+                else:
+                    vol = abs(signed_volume(co, tris[tri_in])) if closed else None
                 pairs = overlap_pairs(co, tris, rep) - pairs0
                 rot = np.array(Matrix.Rotation(ang, 3, Vector(xw)))
                 exp = head + (co0[rigid] - head) @ rot.T if len(rigid) else None
@@ -214,8 +291,10 @@ def measure(obs, ao, bone_name, angles, exclude_rigid=False):
                        "cross_section_rest_over_r": round(float(d0[region].min() / r), 4),
                        "self_intersect_new_pairs": len(pairs),
                        "rigid_error_m": round(err, 6) if err is not None else None,
-                       "radius_m": round(r, 4), "region_window_r": window,
-                       "volume_scope_tris_pct": round(float(100.0 * tri_in.sum() / len(tris)), 1),
+                       "radius_m": round(r, 4), "r_is": "radius of the CHILD limb (bone %s) at the joint" % bone_name,
+                       "region_window_r": window,
+                       "volume_scope_tris_pct": round(float(100.0 * (len(limb_tris) if use_cl else tri_in.sum()) / len(tris)), 1),
+                       "volume_mode": "closed_limb" if use_cl else "components",
                        "axis_source": src}
                 if label:
                     row.update({"direction": label, "natural": natural})
@@ -225,6 +304,8 @@ def measure(obs, ao, bone_name, angles, exclude_rigid=False):
         pb.rotation_mode = orig_mode
     if exclude_rigid and rows:
         rows[0]["rigid_verts_excluded"] = rigid_n
+    if rigid_skipped and rows:
+        rows[0]["rigid_exclusion_skipped"] = "every piece carrying '%s' is rigid: not excluded" % bone_name
     return rows
 
 
@@ -345,11 +426,11 @@ def _bones_default(ao, names):
             and b.name in names][:8]
 
 
-def measure_many(obs, ao, bones, angles, exclude_rigid=False):
+def measure_many(obs, ao, bones, angles, exclude_rigid=True, closed_limb=False):
     rows, skipped = [], {}
     for b in bones:
         try:
-            rows += measure(obs, ao, b, angles, exclude_rigid)
+            rows += measure(obs, ao, b, angles, exclude_rigid, closed_limb)
         except (ValueError, KeyError) as exc:
             skipped[b] = str(exc)
     if not rows:
@@ -357,13 +438,15 @@ def measure_many(obs, ao, bones, angles, exclude_rigid=False):
     return rows, skipped
 
 
-def run(obj=None, armature=None, bones=None, angles=None, demo=None, exclude_rigid=False, **_):
+def run(obj=None, armature=None, bones=None, angles=None, demo=None, exclude_rigid=True, closed_limb=False, include_rigid=False, **_):
+    if include_rigid:
+        exclude_rigid = False
     angles = [float(a) if not float(a).is_integer() else int(a) for a in (angles or [90, 135])]
     bx.object_mode()
     if demo == "r15":
         obs, ao = cb.build_r15()
         names = {vg.name for o in obs for vg in o.vertex_groups}
-        rows, skipped = measure_many(obs, ao, bones or _bones_default(ao, names), angles, exclude_rigid)
+        rows, skipped = measure_many(obs, ao, bones or _bones_default(ao, names), angles, exclude_rigid, closed_limb)
         verdict = verdict_for(rows)
         elbow = [r_ for r_ in rows if r_["bone"] == "LeftLowerArm" and r_["angle_deg"] == 90 and r_.get("natural")]
         cs = elbow[0]["cross_section_inner_over_r"] if elbow else None
@@ -395,10 +478,11 @@ def run(obj=None, armature=None, bones=None, angles=None, demo=None, exclude_rig
         bones = _bones_default(ao, names)
         if not bones:
             raise ValueError("no hinge bones found by name; pass --bones")
-    rows, skipped = measure_many(obs, ao, bones, angles, exclude_rigid)
+    rows, skipped = measure_many(obs, ao, bones, angles, exclude_rigid, closed_limb)
     verdict = verdict_for(rows)
     out = {"ok": True, "object": obs[0].name if len(obs) == 1 else [o.name for o in obs], "objects_n": len(obs),
-           "armature": ao.name, "rows": rows, "verdict": verdict}
+           "armature": ao.name, "r_note": "r = radius of the child limb (the tested bone) at the joint",
+           "rows": rows, "verdict": verdict}
     if skipped:
         out["skipped"] = skipped
     return out
@@ -410,6 +494,10 @@ if __name__ == "__main__":
     p.add_argument("--armature", default=None)
     p.add_argument("--bones", nargs="*", default=None)
     p.add_argument("--angles", nargs="*", default=None)
-    p.add_argument("--exclude-rigid", action="store_true", dest="exclude_rigid")
+    p.add_argument("--exclude-rigid", action="store_true", dest="exclude_rigid", default=True,
+                   help="default: pieces that cannot deform are excluded (kept for compatibility)")
+    p.add_argument("--include-rigid", action="store_true", dest="include_rigid", help="turn the rigid-piece exclusion off")
+    p.add_argument("--closed-limb", action="store_true", dest="closed_limb",
+                   help="measure the volume of the limb region with its cut holes filled (automatic when the pieces are open)")
     p.add_argument("--demo", nargs="?", const="trend", choices=["trend", "adversarial", "r15"])
     bx.cli(run, p)

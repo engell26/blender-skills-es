@@ -88,6 +88,7 @@ blender -b --factory-startup -P S/dims_check.py -- --demo
   - Por vista: `png`, `aspect_w_over_h`, `fill_bbox`, `fill_image`, `islands`.
   - Con `--ref` (sujeto oscuro sobre fondo claro, o `--ref-invert`): `iou`, `rows`, `bad_rows` (>15 %) y `overlay` PNG (negro ambos, rojo solo ref, cian solo modelo). Ábrelo con Read.
   - `--metric fill|contour|both` (por defecto `both`): `contour` = distancia de contorno simétrica (bordes exteriores y huecos), `mean_pct` y `p95_pct` en % de la altura de la silueta; WARN si p95 > 5 % `[derivado: umbral nuestro]`. No le afectan los huecos entre brazo y cuerpo como a `fill`. `--mirror-ref` compara también con la referencia espejada y con la media de sus dos mitades simétricas y da la mejor (`variant`) para poses asimétricas.
+  - `--align bbox|centroid|feet` (por defecto `bbox`, centra por la caja: un talón más largo desplaza toda la figura; `feet` y `centroid` alinean por el centroide horizontal de la base o del área) y `--pose-json pose.json --armature A` (rotaciones locales de pose bones en grados, `{"hueso":[x,y,z]}`, aplicadas al renderizar y restauradas: compara en la pose de la referencia sin tocar el reposo).
   - Frente y perfil son ortográficos; 3/4 es perspectiva de 50 mm.
 - **`dims_check.py`:** `dims_m`, `scale_applied`, `units`, `expect` con `dev_pct`, y `verdict` con avisos (escala, Unit Scale, cm/mm). `ok` es falso si hay avisos.
 - Lee las imágenes antes de dar la forma por buena: el JSON no sustituye mirar el render.

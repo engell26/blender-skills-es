@@ -14,7 +14,9 @@ Limb axis: the bone axis (tail - head) unless it differs by > 30 deg from head -
 (only child, else the farthest one); then the child axis is used (Roblox R15 bones all point to +Z).
 JSON per_bone[...]["axis_source"] = "bone"|"child". Limb sides = edges whose both verts belong to the bone and
 that cross the plane perpendicular to the axis at its midpoint (approximation: a tube gives its side count;
-a torso with caps may differ by 1). Joint loops = vertex RINGS of the bone and its parent: connected
+a torso with caps may differ by 1). Rigid components (connected pieces whose verts all have ONE bone with weight >= 0.99: welded
+accessories) are left out of the sides, the loops and the radius (unless every piece of that bone is rigid), and only the components whose
+crossing points close a ring AROUND the axis count as sides (spikes, pads and half rings do not). Joint loops = vertex RINGS of the bone and its parent: connected
 components of the edges that run across the limb (|along axis| <= |lateral|), each fitted with a PCA plane
 (tilt reported). Two rings are distinct when their centres are >= 0.15 r apart along the limb axis; counted
 when the centre lies within +-r of the bone head (r = median radius at mid-bone). Tilted loops (bisector of a
@@ -142,6 +144,19 @@ def gather(obs, rest=True):
         off += len(co)
     return {"co": np.concatenate(cos), "tris": np.concatenate(trs), "edges": np.concatenate(eds),
             "edge_faces": np.concatenate(efs), "W": np.concatenate(Ws), "names": names, "piece": np.concatenate(pcs)}
+
+
+def rigid_vertex_mask(co_n, edges, W, eps=0.99):
+    """Vertices of rigid components: connected components (of the UNMERGED pieces) whose every vertex has a single bone
+    with weight >= eps (accessories welded into a piece: they cannot deform). co_n = number of vertices, W = (n, groups)."""
+    lab = components(co_n, edges)
+    top = np.argmax(W, axis=1) if W.shape[1] else np.zeros(co_n, dtype=np.int64)
+    d99 = np.where((W.max(axis=1) >= eps) if W.shape[1] else np.zeros(co_n, dtype=bool), top, -1)
+    mn = np.full(co_n, 10 ** 9)
+    mx = np.full(co_n, -1)
+    np.minimum.at(mn, lab, d99)
+    np.maximum.at(mx, lab, d99)
+    return (mn[lab] == mx[lab]) & (mn[lab] >= 0)
 
 
 def weld_rep(co, rel=1e-5):
@@ -309,8 +324,40 @@ def find_rings(co, ed, cand, head, a, r):
     return sorted(rings)
 
 
+def ring_sides(co, ed, s_all, mid, head, a):
+    """Limb sides: edges of the bone's own vertices (ed) that cross the plane at s = mid, counted only in the connected components
+    whose crossing points form a CLOSED ring around the limb axis (the axis point of that plane lies inside: largest angular gap
+    < 180 deg). Accessories (spikes, pads, half rings) are skipped. With several qualifying components the one with most crossings wins.
+    -> number of sides (0 when nothing encircles the axis)."""
+    if len(ed) == 0:
+        return 0
+    s0, s1 = s_all[ed[:, 0]] - mid, s_all[ed[:, 1]] - mid
+    cr = (s0 <= 0) != (s1 <= 0)
+    if not cr.any():
+        return 0
+    e = ed[cr]
+    t = s0[cr] / (s0[cr] - s1[cr])
+    pts = co[e[:, 0]] + t[:, None] * (co[e[:, 1]] - co[e[:, 0]])
+    lab = components(len(co), ed)[e[:, 0]]
+    ctr = head + a * mid
+    u = np.cross(a, [0.0, 0.0, 1.0] if abs(a[2]) < 0.9 else [1.0, 0.0, 0.0])
+    u /= np.linalg.norm(u)
+    v = np.cross(a, u)
+    rel = pts - ctr
+    th = np.arctan2(rel @ v, rel @ u)
+    best = 0
+    for lb in np.unique(lab):
+        ang = np.sort(th[lab == lb])
+        if len(ang) < 3:
+            continue
+        gap = float(np.diff(np.append(ang, ang[0] + 2 * math.pi)).max())
+        if gap < math.pi:
+            best = max(best, int(len(ang)))
+    return best
+
+
 def bone_metrics(co, ed, dom, gi, pgi, head, a, L):
-    """co/ed/dom: merged arrays. a = unit limb axis (world), L = limb length."""
+    """co/ed/dom: merged arrays (dom = dominant group per vertex, -1 for rigid accessory vertices). a = unit limb axis (world), L = limb length."""
     if L < 1e-9:
         return None
     own = np.where(dom == gi)[0]
@@ -325,7 +372,7 @@ def bone_metrics(co, ed, dom, gi, pgi, head, a, L):
     both = (dom[ed[:, 0]] == gi) & (dom[ed[:, 1]] == gi)
     ea = s_all[ed[both, 0]] <= mid
     eb = s_all[ed[both, 1]] <= mid
-    sides = int((ea != eb).sum())
+    sides = ring_sides(co, ed[both], s_all, mid, head, a)
     res = {"length_m": L, "radius_m": r, "sides_mid": sides, "joint_loops": None}
     if pgi is not None and r > 1e-9:
         cand = ((dom == gi) | (dom == pgi)) & (rad_all <= 2.0 * r) & (np.abs(s_all) <= 3.0 * r)
@@ -400,6 +447,9 @@ def audit(obs, arm_ob=None, tier=None):
         verdict.append("WARN [regla 8] cabeza + manos = %.1f%% de los tris (> %g%%): sube solo si el estilo lo pide "
                        "(dato debil: %s)" % (head_hands, HEAD_HANDS_MAX_PCT, "las fuentes se contradicen"))
     dom_m = dom[keep]
+    # rigid components (welded accessories) must not count sides or loops; a bone whose pieces are ALL rigid (R15 rigid parts) keeps them
+    rigid_m = rigid_vertex_mask(len(co_o), ed_o, W)[keep]
+    dom_nr = np.where(rigid_m, -1, dom_m)
     # per bone
     per_bone = {}
     hands = {}
@@ -414,9 +464,13 @@ def audit(obs, arm_ob=None, tier=None):
         pgi = names.index(b.parent.name) if (b.parent and b.parent.name in names) else None
         if pgi is not None and pgi not in use_idx:
             pgi = None
-        m = bone_metrics(co, ed, dom_m, gi, pgi, head, axis, alen)
+        dom_use = dom_nr if (dom_nr == gi).sum() >= 4 else dom_m
+        m = bone_metrics(co, ed, dom_use, gi, pgi, head, axis, alen)
         if m is None:
             continue
+        nrig = int(((dom_m == gi) & rigid_m).sum()) if dom_use is dom_nr else 0
+        if nrig:
+            m["rigid_excluded_verts"] = nrig
         m["axis_source"] = src
         m["axis_vs_bone_deg"] = ang
         m["tris"] = per_group.get(nm, 0)
