@@ -1,0 +1,17 @@
+# Espada para Roblox, en studs (1 stud = 0.28 m). Z arriba, frente a -Y.
+L = 2.86
+W = 0.25
+T = 0.06
+g = 0.95
+def rombo(w, t) = [(w/2, 0), (0, t/2), (-w/2, 0), (0, -t/2)]
+_blade = loft([(g + 0.12, rombo(W, T)), (g + 0.12 + L*0.86, rombo(W*0.78, T*0.8)), (g + 0.12 + L, rombo(0.02, 0.01))])
+  | flat() | vcolor(color=(0.72, 0.75, 0.80))
+_guard = box(0.95, 0.16, 0.14, z0=g) | bevel(vertical, 0.04) | flat() | vcolor(color=(0.85, 0.66, 0.22))
+_grip = cyl(0.07, 0.74, segs=8, z0=0.24) | flat() | vcolor(color=(0.36, 0.22, 0.12))
+_pommel = sphere(0.13, segs=8, rings=6, at=(0, 0, 0.13)) | flat() | vcolor(color=(0.85, 0.66, 0.22))
+sword = union([_blade, _guard, _grip, _pommel])
+
+# Marcador de orientación: flecha roja en +X que apunta al frente (-Y de Sculta)
+_shaft = box(0.2, 1.2, 0.2, at=(1.5, 0, 0.5)) | vcolor(color=(0.9, 0.1, 0.1))
+_tip = cone(0.3, 0.0, 0.6, segs=4) | rot(90, 0, 0) | move(1.5, -0.6, 0.5) | vcolor(color=(0.9, 0.1, 0.1))
+arrow = union([_shaft, _tip]) | flat()

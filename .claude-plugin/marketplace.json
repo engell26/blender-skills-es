@@ -1,7 +1,9 @@
 {
   "name": "blender-skills-es",
   "description": "Skills de Blender 5.x medidas en laboratorio: fundamentos de modelado, low poly para juegos y exportación a Roblox",
-  "owner": { "name": "engell26" },
+  "owner": {
+    "name": "engell26"
+  },
   "plugins": [
     {
       "name": "blender-fundamentos",
@@ -17,6 +19,11 @@
       "name": "blender-roblox",
       "source": "./plugins/blender-roblox",
       "description": "Exportar a Roblox Studio: escala en studs, ejes, límites de MeshPart, texturas, R15 y UGC, verificado en Studio (usa blender-juegos)"
+    },
+    {
+      "name": "sculta-roblox",
+      "source": "./plugins/sculta-roblox",
+      "description": "Props rígidos de Roblox modelados con Sculta (motor headless en Rust): studs, presupuesto, vertex color para Studio y auditoría del GLB"
     }
   ]
 }
