@@ -9,6 +9,7 @@ Skills de Blender 5.x para agentes de IA (Claude Code y compatibles) con **regla
 | **blender-fundamentos** | `blender-box-modeling`, `blender-topology`, `blender-subdivision`, `blender-form-blockout`, `blender-hard-surface`, `blender-mesh-hygiene`, `blender-modeling-tools` | Modelado universal: jaula y bucles, polos, Subdivision Surface, silueta y proporción, bevel y Weighted Normal, normales y limpieza, bmesh y modificadores |
 | **blender-juegos** | `blender-game-mesh`, `blender-lowpoly-modeling`, `blender-lowpoly-style`, `blender-lowpoly-characters`, `blender-lowpoly-convert`, `blender-lod-collision`, `blender-game-rigging` | Low poly para cualquier motor: vértices GPU, presupuesto por píxeles, atlas de paleta, personajes que deforman, pasar un modelo denso a low poly, LOD/colisión/bake y rig con LBS |
 | **blender-roblox** | `blender-roblox` | Exportar a Roblox Studio: escala en studs (el error ×100), ejes, límites de MeshPart, texturas, R15 y UGC, verificado en Studio. Usa `blender-juegos` |
+| **sculta-roblox** | `sculta-props` | Props rígidos de Roblox con [Sculta](https://github.com/wrong-nebula/sculta) (motor headless en Rust, ~10× más rápido por ejecución): studs, presupuesto, vertex color que llega a Studio y auditoría del GLB sin Blender |
 
 ## Instalar
 
@@ -23,7 +24,7 @@ En Claude Code:
 
 Instala solo los paquetes que necesites. Las skills se citan entre sí ("para esto, usa tal skill"), así que `blender-roblox` rinde más con `blender-juegos` instalado.
 
-Requisitos: Blender 5.2 o superior (probado en 5.3) en el `PATH` como `blender`. Los scripts usan solo `bpy`, `bmesh` y `numpy`.
+Requisitos: Blender 5.2 o superior (probado en 5.3) en el `PATH` como `blender`. Los scripts usan solo `bpy`, `bmesh` y `numpy`. `sculta-roblox` no necesita Blender: Sculta 0.4.7 (`npx -y sculta-3d`) y Python 3.10+.
 
 ## Cómo están hechas
 

@@ -1,0 +1,13 @@
+# Barril para Roblox, en studs. Mismo N en todas las piezas concéntricas.
+def rbx(c) = max(0, 1.055 * pow(c, 1 / 2.4) - 0.055)   # color sRGB tal cual en Studio (regla 13)
+H = 3.2
+r0 = 1.0
+r1 = 1.18
+N = 12
+def r_at(z) = r0 + (r1 - r0) * (1 - pow((z - H/2) / (H/2), 2))
+_body = revolve([(0, 0)] + [(r_at(H*i/6), H*i/6) for i in range(7)] + [(0, H)], segs=N)
+  | cut(cyl(r0 - 0.1, 0.2, segs=N, z0=H - 0.07))
+  | flat() | vcolor(color=(rbx(0.55), rbx(0.36), rbx(0.2)))
+def ring(zc) = revolve([(r_at(zc) - 0.06, zc - 0.09), (r_at(zc) + 0.04, zc - 0.09), (r_at(zc) + 0.04, zc + 0.09), (r_at(zc) - 0.06, zc + 0.09), (r_at(zc) - 0.06, zc - 0.09)], segs=N)
+_hoops = [ring(0.55), ring(H - 0.55)] | flat() | vcolor(color=(rbx(0.22), rbx(0.22), rbx(0.25)))
+barrel = union([_body, _hoops])

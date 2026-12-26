@@ -1,0 +1,9 @@
+{
+  "name": "sculta-roblox",
+  "version": "0.1.0",
+  "description": "Props rígidos de Roblox con Sculta: medidas en studs, presupuesto, color que llega a Studio y auditoría del GLB sin Blender",
+  "author": { "name": "engell26" },
+  "repository": "https://github.com/engell26/blender-skills-es",
+  "license": "MIT",
+  "keywords": ["sculta", "roblox", "glb", "lowpoly", "props"]
+}

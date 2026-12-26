@@ -56,7 +56,8 @@ metadata:
 ## 6. Low poly con paleta
 
 21. **Vertex color:** Color Attribute con Domain Point (Vertex) y Data Type Color; en Studio `MeshPart.Color` = 255,255,255, porque se multiplica por el gris 163,162,165 de una malla nueva. No sirve en UGC (la validación lo rechaza). Si el staff y un feature request discrepan sobre su efecto con SurfaceAppearance, no lo mezcles: usa uno u otro. `[fuente: devforum-vertexcolor]` `[fuente: validation-system]` `[fuente: art-blender]`
-22. **Alternativa: atlas de paleta** (64–256 px, una textura y un material para todo el set). Una celda de c px queda limpia hasta el mip log2(c): celdas ≥ 2^k px para k mips limpios (8 px → mip 3). Nearest en mip 0 no sangra nunca. Mantiene el instancing. `[medido: lab M3]` `[derivado]`
+22. **Alternativa: atlas de paleta** (64–256 px, una textura y un material para todo el set). Una celda de c px queda limpia hasta el mip log2(c): celdas ≥ 2^k px para k mips limpios (8 px → mip 3). Nearest en mip 0 no sangra nunca. Mantiene el instancing. `[medido: lab M3]` `[derivado]` En GLB, el atlas embebido llega como `MeshPart.TextureID` (sin SurfaceAppearance) y se ve bien. `[probado: Studio 2026-12-21, farol de la prueba sculta-props]`
+    - Vertex color en GLB: Studio lo muestra sin convertir de lineal a sRGB, así que sale más oscuro; la corrección está en `sculta-props` regla 13. `[probado: Studio 2026-12-21]`
 
 ## 7. Rendimiento
 
